@@ -1,0 +1,3470 @@
+/* ============================================================
+   RUTH STUDY SUITE — series stylesheet
+   Path: /assets/css/ruth-study.css
+   Version: 1.0.0
+   Last Updated: 2026-12-12
+   For: the six Book of Ruth study pages on the 5.10 template
+        family (global-v4.css + page-chassis-v5-10.js)
+
+     <link rel="stylesheet" href="/assets/css/global-v4.css?v=4.0.0">
+     <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.0.0">
+
+   Load it after global-v4.css. It holds the visual layer the Ruth
+   pages carried in their own <style> blocks on the 5.8 template,
+   moved onto global-v4 tokens. Shared chrome (navigation, hero,
+   cards, bibliography, tabs, back-to-top) is global-v4's and is
+   not restyled here.
+
+   Every rule is scoped to a body class, so nothing in this file
+   reaches a page outside the suite:
+
+     .ruth-study       all six pages
+     .ruth-overview    ruth-overview.html
+     .ruth-literary    ruth-literary.html
+     .ruth-wordplay    ruth-wordplay.html
+     .ruth-intertext   ruth-intertext.html
+     .ruth-theology    ruth-theology.html
+     .ruth-kit         ruth-study-kit.html
+
+   CONTENTS
+   --------
+   1. Suite base        what all six pages share
+   2. Overview
+   3. Literary Design
+   4. Hebrew Wordplay
+   5. Biblical Connections
+   6. Theological Themes
+   7. Study Kit
+   8. Print
+
+   Scroll entrances are the chassis's (global-v4.css section 56).
+   The pages mark their own grids with data-reveal-children and
+   their own boxes with data-reveal; nothing here hides anything.
+   ============================================================ */
+
+
+/* ============================================================
+   1. SUITE BASE
+   ============================================================ */
+
+/* <strong> follows the text colour around it, as it did under
+   global-v2. Many boxes in this suite set their own text colour
+   (amber, green, white on slate) and their bold text must match.
+   :where() keeps this at the weight of global-v4's own `strong`
+   rule, so component rules such as `.key-insight strong` still win. */
+:where(.ruth-study) strong { color: inherit; }
+
+/* global-v4 holds every <p> to 65ch. Plain prose in a card keeps
+   that measure. Paragraphs inside this suite's own boxes, and
+   paragraphs a page centres or boxes with an inline style, run
+   the full width of what holds them. */
+:where(.ruth-study) main p { max-width: none; }
+.ruth-study .theology-card > p:not([style]) { max-width: var(--max-w-prose); }
+
+/* Inline Hebrew sits a size up so the pointing stays legible */
+.ruth-study .hebrew-inline { font-size: 1.15em; }
+
+/* Lists a page sets with an inline list-style: none take no indent */
+.ruth-study main ul[style*="list-style: none"] { margin-left: 0; }
+
+/* Small headings inside this suite's tiles use the body face; the
+   display face is too light at these sizes */
+.ruth-study main h5 { font-family: var(--font-body); }
+
+/* Phones get the bottom tab strip, so the pill bar is desktop-only */
+@media (max-width: 768px) {
+  .ruth-study .mini-toc { display: none; }
+}
+
+/* A boxed paragraph that closes a card (the pages set these inline) */
+.ruth-study .note {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+/* Panels and grids that sit directly in a card keep a steady gap from
+   their neighbours (adjacent margins collapse, so this never doubles) */
+.ruth-study .theology-card > :is(.panel, .grid-2, .grid-3) { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.ruth-study .theology-card > :is(.panel, .grid-2, .grid-3):last-child { margin-bottom: 0; }
+
+
+/* ============================================================
+   2. OVERVIEW — ruth-overview.html
+   ============================================================ */
+
+/* Hook Section - Unique gradient and border */
+
+.ruth-overview .hook-section {
+  background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+  padding: 40px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, var(--accent-rose), var(--accent-purple)) 1;
+}
+
+.ruth-overview .hook-section p {
+  font-size: 1.2em;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+
+.ruth-overview .hook-section em {
+  color: var(--accent-purple);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Map Visualization - Unique to this page */
+
+.ruth-overview .map-container {
+  background: var(--bg-2);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.ruth-overview .map-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+  font-size: 1.2em;
+}
+
+.ruth-overview .location {
+  padding: 15px 25px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid var(--accent-purple);
+  font-weight: 600;
+}
+
+.ruth-overview .arrow {
+  color: var(--accent-rose);
+  font-size: 1.5em;
+}
+
+/* Cast Cards Grid */
+
+.ruth-overview .cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.ruth-overview .cast-card {
+  background: var(--bg-2);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ruth-overview .cast-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
+  border-color: var(--accent-purple);
+}
+
+.ruth-overview .cast-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--accent-purple);
+}
+
+/* Theme Grid */
+
+.ruth-overview .theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.ruth-overview .theme-tile {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.ruth-overview .theme-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-purple);
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.06);
+}
+
+.ruth-overview .theme-icon {
+  font-size: 2em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.ruth-overview .theme-hebrew {
+  font-family: var(--font-hebrew);
+  color: var(--accent-purple);
+  font-size: 1.3em;
+  margin: 5px 0;
+  display: block;
+  direction: rtl;
+}
+
+.ruth-overview .theme-english {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* Wings Motif Animation - Unique to Ruth */
+
+.ruth-overview .wings-motif {
+  text-align: center;
+  padding: 40px 30px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 16px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-overview .wings-visual {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ruth-overview .wing {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  background: linear-gradient(135deg, rgba(114, 9, 183, 0.3) 0%, rgba(225, 29, 72, 0.3) 50%, rgba(212, 175, 55, 0.3) 100%);
+  border: 2px solid rgba(114, 9, 183, 0.2);
+  filter: drop-shadow(0 4px 8px rgba(114, 9, 183, 0.2));
+}
+
+.ruth-overview .wing-left {
+  left: 20px;
+  border-radius: 50% 10% 50% 20%;
+  transform: rotate(-20deg) skewY(-10deg);
+  animation: ruth-wing-left 4s ease-in-out infinite;
+}
+
+.ruth-overview .wing-right {
+  right: 20px;
+  border-radius: 10% 50% 20% 50%;
+  transform: rotate(20deg) skewY(10deg);
+  animation: ruth-wing-right 4s ease-in-out infinite;
+}
+
+@keyframes ruth-wing-left {
+  0%, 100% { transform: rotate(-20deg) skewY(-10deg) translateY(0); }
+  50% { transform: rotate(-25deg) skewY(-15deg) translateY(-5px); }
+}
+
+@keyframes ruth-wing-right {
+  0%, 100% { transform: rotate(20deg) skewY(10deg) translateY(0); }
+  50% { transform: rotate(25deg) skewY(15deg) translateY(-5px); }
+}
+
+.ruth-overview .wings-hebrew {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-hebrew);
+  font-size: 2.5em;
+  color: var(--accent-purple);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Hebrew Wordplay Table */
+
+.ruth-overview .wordplay-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.ruth-overview .wordplay-table thead th {
+  background: linear-gradient(135deg, var(--bg-2) 0%, #e5e7eb 100%);
+  font-weight: 600;
+  color: #1a202c;
+  text-align: left;
+  padding: 12px;
+}
+
+.ruth-overview .wordplay-table td {
+  border-top: 1px solid var(--border);
+  padding: 12px;
+  vertical-align: top;
+}
+
+.ruth-overview .wordplay-table tbody tr:hover {
+  background: var(--bg-2);
+}
+
+.ruth-overview .hebrew-term {
+  font-family: var(--font-hebrew);
+  font-size: 1.2em;
+  color: var(--accent-purple);
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Providence Note */
+
+.ruth-overview .providence-note {
+  background: var(--bg-2);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border: 1px dashed var(--accent-purple);
+}
+
+.ruth-overview .providence-note h4 {
+  color: var(--accent-purple);
+  margin-bottom: 10px;
+}
+
+/* Transformation Ribbon */
+
+.ruth-overview .transformation-ribbon {
+  background: linear-gradient(90deg, #fee2e2 0%, #dbeafe 100%);
+  padding: 30px;
+  border-radius: 16px;
+  margin: 30px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-overview .transformation-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-rose) 0%, var(--accent-blue) 100%);
+}
+
+.ruth-overview .transformation-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ruth-overview .transform-stage {
+  text-align: center;
+  flex: 1;
+}
+
+.ruth-overview .transform-stage h4 {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.ruth-overview .transform-arrow {
+  color: var(--accent-purple);
+  font-size: 2em;
+  margin: 0 20px;
+}
+
+/* Key Verse */
+
+.ruth-overview .key-verse {
+  background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
+  padding: 25px;
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, var(--accent-rose), var(--accent-purple)) 1;
+  margin: 20px 0;
+  border-radius: 8px;
+  font-style: italic;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.ruth-overview .key-verse-ref {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--accent-purple);
+  font-style: normal;
+}
+
+/* Genealogy Strip */
+
+.ruth-overview .genealogy-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--bg-2);
+  border-radius: 12px;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+.ruth-overview .genealogy-arrow {
+  color: var(--accent-purple);
+  font-size: 1.2em;
+}
+
+/* Mobile Responsive Adjustments */
+
+@media (max-width: 768px) {
+  .ruth-overview .transformation-content {
+    flex-direction: column;
+  }
+  .ruth-overview .transform-arrow {
+    transform: rotate(90deg);
+    margin: 20px 0;
+  }
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* The cast cards are links: keep their text colour under the pointer
+   (global-v4 turns a hovered link rose) */
+.ruth-overview .cast-card:hover { color: inherit; }
+
+/* The providence list carries its own bullet characters */
+.ruth-overview .providence-note ul {
+  list-style: none;
+  margin-left: 0;
+}
+
+/* Four cast cards and six theme tiles each fill one row on a desktop
+   (the 5.8 minimums left one card alone on a second row) */
+.ruth-overview .cast-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.ruth-overview .theme-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+/* The two place boxes sit closer on a narrow phone so neither is squeezed */
+@media (max-width: 480px) {
+  .ruth-overview .map-visual { gap: 12px; }
+  .ruth-overview .location { padding: 12px 14px; }
+}
+
+
+/* ============================================================
+   3. LITERARY DESIGN — ruth-literary.html
+   ============================================================ */
+
+/* Pattern flow containers - inspired by Noah */
+
+.ruth-literary .pattern-flow-container {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3f4f6 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 2px solid #e9d5ff;
+}
+
+.ruth-literary .pattern-flow-container h4 {
+  text-align: center;
+  color: #7209b7;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+}
+
+.ruth-literary .chapter-flow {
+  margin-bottom: 2rem;
+}
+
+.ruth-literary .chapter-flow:last-child {
+  margin-bottom: 0;
+}
+
+.ruth-literary .chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ruth-literary .chapter-number {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #7209b7, #e11d48);
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 36px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.ruth-literary .flow-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 52px;
+}
+
+.ruth-literary .stage-box {
+  background: white;
+  border: 2px solid #e9d5ff;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  flex: 1;
+  min-width: 140px;
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .stage-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(114, 9, 183, 0.15);
+  border-color: #7209b7;
+}
+
+.ruth-literary .stage-label {
+  font-size: 0.75rem;
+  color: #7209b7;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+.ruth-literary .stage-content {
+  font-size: 0.9rem;
+  color: #1a202c;
+  line-height: 1.4;
+}
+
+.ruth-literary .flow-arrow {
+  color: #7209b7;
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.ruth-literary .providence-marker {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0 0 52px;
+  position: relative;
+}
+
+.ruth-literary .providence-marker::before {
+  content: '✨';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+}
+
+.ruth-literary .providence-marker strong {
+  color: #92400e;
+}
+
+/* Legal comparison boxes */
+
+.ruth-literary .legal-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ruth-literary .legal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1.75rem;
+  border-top: 4px solid #7209b7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .legal-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(114, 9, 183, 0.15);
+}
+
+.ruth-literary .legal-box h4 {
+  color: #7209b7;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ruth-literary .legal-box ul {
+  margin: 0.5rem 0 0 1.25rem;
+  line-height: 1.7;
+}
+
+.ruth-literary .legal-box li {
+  margin: 0.4rem 0;
+  font-size: 0.92rem;
+}
+
+/* Chiasm enhancements */
+
+.ruth-literary .chiasm-card {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ruth-literary .chiasm-card h3 {
+  color: white;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ruth-literary .chiasm-structure {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 2rem;
+  font-family: var(--font-mono);
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.ruth-literary .chiasm-line {
+  color: #e2e8f0;
+  line-height: 2;
+  padding: 0.3rem 0;
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .chiasm-line:hover {
+  color: white;
+  transform: translateX(5px);
+}
+
+.ruth-literary .chiasm-center {
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(114, 9, 183, 0.3);
+  line-height: 1.6;
+}
+
+/* Vocabulary redemption flow */
+
+.ruth-literary .vocab-redemption {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border: 2px solid #7dd3fc;
+}
+
+.ruth-literary .vocab-flow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.ruth-literary .vocab-stage {
+  flex: 1;
+  min-width: 200px;
+  padding: 1.25rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .vocab-stage.corrupt {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+}
+
+.ruth-literary .vocab-stage.redeemed {
+  background: #f0fdf4;
+  border-left: 4px solid #22c55e;
+}
+
+.ruth-literary .vocab-stage:hover {
+  transform: scale(1.02);
+}
+
+.ruth-literary .vocab-stage strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.ruth-literary .vocab-arrow {
+  font-size: 2rem;
+  color: #7209b7;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Character section */
+
+.ruth-literary .characters-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ruth-literary .characters-section h3 {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.ruth-literary .characters-section p {
+  color: #cbd5e1;
+  margin-bottom: 2rem;
+}
+
+.ruth-literary .character-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .character-chips .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  text-decoration: none;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  min-height: 36px;
+}
+
+.ruth-literary .character-chips .tag.primary {
+  background: rgba(114, 9, 183, 0.2);
+  border-color: #7209b7;
+  color: white;
+  font-weight: 600;
+}
+
+.ruth-literary .character-chips .tag:hover:not(.inactive) {
+  transform: translateY(-3px);
+  background: rgba(114, 9, 183, 0.3);
+  border-color: #7209b7;
+  box-shadow: 0 6px 20px rgba(114, 9, 183, 0.3);
+}
+
+.ruth-literary .character-chips .tag.inactive {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ruth-literary .character-interpretation {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ruth-literary .character-interpretation strong {
+  color: #fbbf24;
+}
+
+.ruth-literary .character-interpretation ul {
+  margin: 0.75rem 0 0 1.25rem;
+  line-height: 1.8;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+  .ruth-literary .flow-stages {
+    flex-direction: column;
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+  .ruth-literary .stage-box {
+    width: 100%;
+  }
+  .ruth-literary .flow-arrow {
+    transform: rotate(90deg);
+  }
+  .ruth-literary .providence-marker {
+    margin-left: 0;
+  }
+  .ruth-literary .vocab-flow {
+    flex-direction: column;
+  }
+  .ruth-literary .vocab-arrow {
+    transform: rotate(90deg);
+  }
+  .ruth-literary .legal-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Blessing Progression Tiles - NEW */
+
+.ruth-literary .blessing-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .blessing-tile {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border-left: 4px solid #7209b7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-literary .blessing-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #7209b7, #e11d48);
+  transition: width 0.3s ease;
+}
+
+.ruth-literary .blessing-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(114, 9, 183, 0.15);
+  border-left-color: #e11d48;
+}
+
+.ruth-literary .blessing-tile:hover::before {
+  width: 100%;
+  opacity: 0.05;
+}
+
+.ruth-literary .blessing-number {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #7209b7, #e11d48);
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 32px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.ruth-literary .blessing-tile h5 {
+  margin: 0 0 0.5rem 0;
+  color: #1a202c;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ruth-literary .blessing-tile p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Providence Highlight Tiles - NEW */
+
+.ruth-literary .providence-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .providence-tile {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-top: 3px solid #f59e0b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ruth-literary .providence-tile::before {
+  content: '✨';
+  position: absolute;
+  top: -15px;
+  left: 15px;
+  font-size: 1.8rem;
+  background: white;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+}
+
+.ruth-literary .providence-tile:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+}
+
+.ruth-literary .providence-tile h5 {
+  margin: 0.5rem 0 0.75rem 0;
+  color: #92400e;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ruth-literary .providence-tile .hebrew-inline {
+  font-size: 1.1em;
+  color: #d97706;
+}
+
+.ruth-literary .providence-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #78350f;
+  line-height: 1.6;
+}
+
+/* Literary Comparison Tiles - NEW */
+
+.ruth-literary .comparison-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .comparison-tile {
+  background: white;
+  border-radius: 16px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .comparison-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+}
+
+.ruth-literary .comparison-tile:nth-child(1)::before {
+  background: linear-gradient(90deg, #7209b7, #e11d48);
+}
+
+.ruth-literary .comparison-tile:nth-child(2)::before {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.ruth-literary .comparison-tile:nth-child(3)::before {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.ruth-literary .comparison-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(114, 9, 183, 0.15);
+  border-color: #7209b7;
+}
+
+.ruth-literary .comparison-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.ruth-literary .comparison-tile h5 {
+  margin: 0 0 0.75rem 0;
+  color: #1a202c;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ruth-literary .comparison-tile .comparison-text {
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0.5rem 0;
+}
+
+.ruth-literary .comparison-highlight {
+  background: linear-gradient(135deg, rgba(114, 9, 183, 0.05), rgba(225, 29, 72, 0.05));
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 0.75rem;
+  border-left: 3px solid #7209b7;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Type Scene Tiles - NEW */
+
+.ruth-literary .type-scene-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .type-scene-tile {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ruth-literary .type-scene-tile::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7209b7, #e11d48);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.ruth-literary .type-scene-tile:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(114, 9, 183, 0.12);
+  border-color: #7209b7;
+}
+
+.ruth-literary .type-scene-tile:hover::after {
+  transform: scaleX(1);
+}
+
+.ruth-literary .type-scene-tile h5 {
+  margin: 0 0 0.75rem 0;
+  color: #7209b7;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ruth-literary .type-scene-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Speech Pattern Tiles - NEW */
+
+.ruth-literary .speech-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .speech-tile {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  border: 2px solid #f3f4f6;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.ruth-literary .speech-tile:hover {
+  border-color: #7209b7;
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(114, 9, 183, 0.15);
+}
+
+.ruth-literary .speech-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.ruth-literary .speech-tile strong {
+  display: block;
+  color: #1a202c;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.ruth-literary .speech-tile .speech-detail {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Irony Tiles - NEW */
+
+.ruth-literary .irony-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-literary .irony-tile {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-top: 4px solid #e11d48;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.ruth-literary .irony-tile:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 12px 24px rgba(225, 29, 72, 0.15);
+}
+
+.ruth-literary .irony-tile h5 {
+  margin: 0 0 0.75rem 0;
+  color: #e11d48;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ruth-literary .irony-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments for new tiles */
+
+@media (max-width: 768px) {
+  .ruth-literary .blessing-tiles,
+  .ruth-literary .providence-tiles,
+  .ruth-literary .comparison-tiles,
+  .ruth-literary .type-scene-tiles,
+  .ruth-literary .speech-tiles,
+  .ruth-literary .irony-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Threshing Floor Stage Hover Animation */
+
+.ruth-literary .threshing-stage:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(114, 9, 183, 0.2) !important;
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* The chiasm on this page sits on a dark slate card (the page's own
+   design). The 5.10 lettered outline is tuned for it here: gold
+   letters, and a light tint when a line and its partner are pointed at. */
+.ruth-literary .chiasm-outline .chiasm-key { color: #fbbf24; }
+.ruth-literary .chiasm-center { border-left: 0; }
+@media (hover: hover) {
+  .ruth-literary .chiasm-outline:has([data-pair="a"]:hover) [data-pair="a"],
+  .ruth-literary .chiasm-outline:has([data-pair="b"]:hover) [data-pair="b"],
+  .ruth-literary .chiasm-outline:has([data-pair="c"]:hover) [data-pair="c"] {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* The four type-scene tiles fill one row on a desktop */
+.ruth-literary .type-scene-tiles { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+
+/* ============================================================
+   4. HEBREW WORDPLAY — ruth-wordplay.html
+   ============================================================ */
+
+/* HEBREW DISPLAY COMPONENTS (Beyond what global provides) */
+
+.ruth-wordplay .hebrew-word {
+  font-family: var(--font-hebrew);
+  font-size: 2rem;
+  color: var(--page-accent);
+  direction: rtl;
+  unicode-bidi: embed;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ruth-wordplay .hebrew-display {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow);
+}
+
+.ruth-wordplay .hebrew-main {
+  font-family: var(--font-hebrew);
+  font-size: 3rem;
+  color: var(--page-accent);
+  margin-bottom: 1rem;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+.ruth-wordplay .hebrew-text {
+  font-family: var(--font-hebrew);
+  font-size: 1.8rem;
+  color: var(--page-accent);
+  direction: rtl;
+  unicode-bidi: embed;
+  display: block;
+  margin: 0.5rem 0;
+  line-height: 1.8;
+}
+
+.ruth-wordplay .hebrew-highlight {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(114, 9, 183, 0.2));
+  padding: 2px 6px;
+  border-radius: 4px;
+  border-bottom: 2px solid var(--page-accent);
+}
+
+.ruth-wordplay .transliteration {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  display: block;
+}
+
+.ruth-wordplay .translation {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* WORD CHIPS WITH TOOLTIPS */
+
+.ruth-wordplay .word-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.ruth-wordplay .word-chip-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ruth-wordplay .word-chip {
+  display: inline-block;
+  position: relative;
+  background: white;
+  border: 2px solid var(--page-accent);
+  border-radius: 30px;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.ruth-wordplay .word-chip:hover {
+  background: var(--page-accent-light);
+  box-shadow: 0 8px 25px rgba(114, 9, 183, 0.25);
+  transform: translateY(-2px);
+}
+
+.ruth-wordplay .word-gloss {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  margin-bottom: 0.5rem;
+  z-index: 10;
+  max-width: 250px;
+  white-space: normal;
+  text-align: left;
+  transition: opacity 0.2s ease;
+}
+
+.ruth-wordplay .word-chip:hover .word-gloss {
+  opacity: 1;
+}
+
+/* Mini Wings Visual */
+
+.ruth-wordplay .mini-wings {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.ruth-wordplay .mini-wing-left,
+.ruth-wordplay .mini-wing-right {
+  width: 12px;
+  height: 12px;
+  background: var(--page-accent);
+  opacity: 0.7;
+  clip-path: ellipse(50% 40% at 50% 50%);
+}
+
+.ruth-wordplay .mini-wing-left {
+  transform: rotate(-15deg);
+}
+
+.ruth-wordplay .mini-wing-right {
+  transform: rotate(15deg);
+}
+
+/* HEBREW COMPARISON BOX */
+
+.ruth-wordplay .hebrew-comparison {
+  background: linear-gradient(135deg, #fef3f2 0%, #faf5ff 100%);
+  border: 2px solid var(--page-accent);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.ruth-wordplay .hebrew-comparison h4 {
+  color: var(--page-accent);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.ruth-wordplay .comparison-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.ruth-wordplay .comparison-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.ruth-wordplay .comparison-item:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.ruth-wordplay .comparison-arrow {
+  font-size: 2rem;
+  color: var(--page-accent);
+  text-align: center;
+}
+
+/* WORD PATTERN CARDS */
+
+.ruth-wordplay .word-pattern-card {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0f4ff 100%);
+  border: 2px solid var(--page-accent);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-wordplay .word-pattern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--page-accent) 0%, var(--page-secondary) 100%);
+}
+
+.ruth-wordplay .word-pattern-card h3 {
+  margin-top: 0;
+}
+
+.ruth-wordplay .critical-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--page-secondary) 0%, #be123c 100%);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* NAME CARDS & INSIGHTS */
+
+.ruth-wordplay .name-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  transition: all 0.3s ease;
+}
+
+.ruth-wordplay .name-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--page-accent);
+}
+
+.ruth-wordplay .name-hebrew {
+  font-family: var(--font-hebrew);
+  font-size: 1.8rem;
+  color: var(--page-accent);
+  margin-right: 1rem;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+.ruth-wordplay .name-insight {
+  background: linear-gradient(135deg, #fef3f2 0%, #faf5ff 100%);
+  border-left: 4px solid var(--page-secondary);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.ruth-wordplay .name-insight h5 {
+  color: var(--page-secondary);
+  margin: 0 0 0.75rem 0;
+}
+
+.ruth-wordplay .title-pair {
+  text-align: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ruth-wordplay .name-reversal {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+/* SHUV SECTION: PROPHETIC SETUP */
+
+.ruth-wordplay .prophetic-setup {
+  background: linear-gradient(135deg, #fef3f2 0%, #fee2e2 100%);
+  border-left: 4px solid #ef4444;
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-wordplay .prophetic-setup strong {
+  color: #b91c1c;
+}
+
+.ruth-wordplay .prophetic-setup ul {
+  margin: 0.75rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.ruth-wordplay .prophetic-setup li {
+  margin-bottom: 0.5rem;
+  color: #7f1d1d;
+}
+
+/* SHUV SECTION: IRONY TABLE (Light Theme) */
+
+.ruth-wordplay .irony-table {
+  background: linear-gradient(135deg, #fef3f2 0%, #faf5ff 100%);
+  border: 2px solid var(--page-accent);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-wordplay .irony-table h4 {
+  color: var(--page-accent);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.ruth-wordplay .irony-table table {
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ruth-wordplay .irony-table thead tr {
+  background: linear-gradient(135deg, var(--bg-2) 0%, #e5e7eb 100%);
+}
+
+.ruth-wordplay .irony-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 700;
+  border: none;
+}
+
+.ruth-wordplay .irony-table th:first-child {
+  color: var(--page-accent);
+}
+
+.ruth-wordplay .irony-table th:last-child {
+  color: var(--page-secondary);
+}
+
+.ruth-wordplay .irony-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.ruth-wordplay .irony-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ruth-wordplay .irony-table tbody tr:hover {
+  background: var(--page-accent-light);
+}
+
+.ruth-wordplay .irony-table .table-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ruth-wordplay .irony-table .table-footer strong {
+  color: var(--page-accent);
+}
+
+/* SHUV SECTION: DIRECTION BADGES */
+
+.ruth-wordplay .direction-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ruth-wordplay .direction-badge.away {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ruth-wordplay .direction-badge.toward {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.ruth-wordplay .direction-badge.physical {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.ruth-wordplay .direction-badge.true {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  color: #166534;
+  border: 1px solid #86efac;
+  font-weight: 700;
+}
+
+/* SHUV SECTION: DIRECTION TABLE */
+
+.ruth-wordplay .direction-table {
+  margin: 1.5rem 0;
+}
+
+.ruth-wordplay .direction-table tbody tr.row-away:hover {
+  background: #fef2f2;
+}
+
+.ruth-wordplay .direction-table tbody tr.row-toward:hover {
+  background: #f0fdf4;
+}
+
+.ruth-wordplay .direction-table tbody tr.row-physical:hover {
+  background: #fffbeb;
+}
+
+/* SHUV SECTION: PARADOX BOX */
+
+.ruth-wordplay .paradox-box {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.ruth-wordplay .paradox-box h5 {
+  margin: 0 0 0.75rem 0;
+  color: #92400e;
+  font-size: 1.1rem;
+}
+
+.ruth-wordplay .paradox-box p {
+  margin: 0.5rem 0;
+  color: #78350f;
+  line-height: 1.7;
+}
+
+/* SHUV SECTION: RESOLUTION COMPARISON */
+
+.ruth-wordplay .shuv-resolution {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-wordplay .shuv-resolution-col {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.ruth-wordplay .shuv-resolution-col:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ruth-wordplay .shuv-resolution-col h4 {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--page-accent);
+  color: var(--page-accent-dark);
+}
+
+.ruth-wordplay .shuv-resolution-col.corruption {
+  border-left: 4px solid #ef4444;
+  background: #fef2f2;
+}
+
+.ruth-wordplay .shuv-resolution-col.corruption h4 {
+  color: #b91c1c;
+  border-bottom-color: #ef4444;
+}
+
+.ruth-wordplay .shuv-resolution-col.redemption {
+  border-left: 4px solid #22c55e;
+  background: #f0fdf4;
+}
+
+.ruth-wordplay .shuv-resolution-col.redemption h4 {
+  color: #166534;
+  border-bottom-color: #22c55e;
+}
+
+/* TIMELINE CLIMAX HIGHLIGHT */
+
+.ruth-wordplay .timeline-item.climax {
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.1) 0%, rgba(114, 9, 183, 0.1) 100%);
+  border-left-color: var(--page-secondary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .ruth-wordplay .irony-table {
+    padding: 1rem;
+  }
+  .ruth-wordplay .irony-table th,
+  .ruth-wordplay .irony-table td {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .ruth-wordplay .direction-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .ruth-wordplay .shuv-resolution {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TIMELINE ENHANCEMENT (Extends global .timeline-item for special highlight) */
+
+.ruth-wordplay .timeline-item.climax {
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.1) 0%, rgba(114, 9, 183, 0.1) 100%);
+  border-left-color: var(--page-secondary);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+  .ruth-wordplay .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ruth-wordplay .comparison-arrow {
+    transform: rotate(90deg);
+  }
+  .ruth-wordplay .word-chips-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ruth-wordplay .hebrew-text {
+    font-size: 1.4rem;
+  }
+  .ruth-wordplay .hebrew-main {
+    font-size: 2rem;
+  }
+  .ruth-wordplay .shuv-resolution {
+    grid-template-columns: 1fr;
+  }
+  .ruth-wordplay .irony-table {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .ruth-wordplay .irony-table th,
+  .ruth-wordplay .irony-table td {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .ruth-wordplay .word-pattern-card {
+    padding: 1.5rem;
+  }
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* Page tokens the 5.8 page set on :root, now read from the theme */
+.ruth-wordplay {
+  --page-accent-light: color-mix(in srgb, var(--page-accent) 12%, transparent);
+  --page-accent-dark: var(--page-accent-deep);
+  --page-secondary: var(--accent-rose);
+}
+
+/* The quick-reference chips are links: keep their text colour under the pointer */
+.ruth-wordplay .word-chip-link:hover { color: inherit; }
+
+
+/* ============================================================
+   5. BIBLICAL CONNECTIONS — ruth-intertext.html
+   ============================================================ */
+
+/* Enhanced Threads Table */
+
+.ruth-intertext .threads-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.06);
+  background: white;
+}
+
+.ruth-intertext .threads-table thead {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-rose) 100%);
+  color: white;
+}
+
+.ruth-intertext .threads-table thead th {
+  padding: 1.25rem 1rem;
+  font-weight: 600;
+  text-align: left;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.ruth-intertext .threads-table tbody tr {
+  background: white;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ruth-intertext .threads-table tbody tr::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-rose));
+  transition: width 0.3s ease;
+}
+
+.ruth-intertext .threads-table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(114, 9, 183, 0.05) 0%, rgba(225, 29, 72, 0.05) 100%);
+  transform: translateX(4px);
+}
+
+.ruth-intertext .threads-table tbody tr:hover::after {
+  width: 100%;
+}
+
+.ruth-intertext .threads-table td {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.ruth-intertext .threads-table .scripture-ref {
+  font-weight: 600;
+  color: var(--accent-purple);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.ruth-intertext .threads-table .connection-arrow {
+  color: var(--accent-rose);
+  font-size: 1.5rem;
+  text-align: center;
+  animation: ruth-arrow-fade 2s infinite;
+}
+
+@keyframes ruth-arrow-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Enhanced Genealogy Visual */
+
+.ruth-intertext .genealogy-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #f0f4ff 0%, #fdf4ff 100%);
+  border-radius: 16px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-intertext .genealogy-strip::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+  z-index: 0;
+}
+
+.ruth-intertext .genealogy-node {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 2px solid var(--accent-purple);
+  border-radius: 30px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+}
+
+.ruth-intertext .genealogy-node:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
+}
+
+.ruth-intertext .genealogy-node.highlight {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-rose) 100%);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(114, 9, 183, 0.3);
+}
+
+.ruth-intertext .genealogy-arrow {
+  color: var(--accent-purple);
+  font-size: 1.8rem;
+  z-index: 1;
+  position: relative;
+}
+
+/* Enhanced Connection Cards */
+
+.ruth-intertext .connection-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-intertext .connection-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-purple) 0%, var(--accent-rose) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ruth-intertext .connection-card:hover {
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+  border-color: var(--accent-purple);
+  transform: translateY(-2px);
+}
+
+.ruth-intertext .connection-card:hover::before {
+  opacity: 1;
+}
+
+.ruth-intertext .connection-card h4 {
+  color: var(--accent-purple);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.2rem;
+}
+
+/* Enhanced Echo Pattern Box */
+
+.ruth-intertext .echo-pattern {
+  background: linear-gradient(135deg, #faf5ff 0%, #fff5f7 100%);
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, var(--accent-purple), var(--accent-rose)) 1;
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.ruth-intertext .echo-pattern::after {
+  content: '∞';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2rem;
+  color: var(--accent-purple);
+  opacity: 0.2;
+}
+
+.ruth-intertext .echo-pattern h4 {
+  color: var(--accent-rose);
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+/* Enhanced Sidebar Note */
+
+.ruth-intertext .sidebar-note {
+  background: linear-gradient(135deg, #fdfbff 0%, #fef8fc 100%);
+  border: 2px dashed var(--accent-purple);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.ruth-intertext .sidebar-note::before {
+  content: '📌';
+  position: absolute;
+  top: -15px;
+  left: 25px;
+  background: white;
+  padding: 0 0.75rem;
+  font-size: 1.8rem;
+}
+
+/* Enhanced Torah Connection Visual */
+
+.ruth-intertext .torah-connection {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(15, 23, 42, 0.06);
+}
+
+.ruth-intertext .torah-connection .law-box,
+.ruth-intertext .torah-connection .scene-box,
+.ruth-intertext .torah-connection .outcome-box {
+  padding: 1.25rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ruth-intertext .torah-connection .law-box {
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  border: 2px solid #fbbf24;
+}
+
+.ruth-intertext .torah-connection .scene-box {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 2px solid #3b82f6;
+}
+
+.ruth-intertext .torah-connection .outcome-box {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  border: 2px solid #10b981;
+}
+
+.ruth-intertext .torah-connection .arrow {
+  color: var(--accent-purple);
+  font-size: 2.5rem;
+  animation: ruth-arrow-right 2s ease-in-out infinite;
+}
+
+@keyframes ruth-arrow-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* Visual Comparison Grid */
+
+.ruth-intertext .comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.ruth-intertext .comparison-column {
+  padding: 1.5rem;
+  background: var(--bg-2);
+  border-radius: 12px;
+  border-top: 3px solid var(--accent-purple);
+}
+
+.ruth-intertext .comparison-column h4 {
+  color: var(--accent-purple);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.ruth-intertext .comparison-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ruth-intertext .comparison-column li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ruth-intertext .comparison-column li:last-child {
+  border-bottom: none;
+}
+
+.ruth-intertext .comparison-column li::before {
+  content: '•';
+  color: var(--accent-rose);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+  .ruth-intertext .torah-connection {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .ruth-intertext .torah-connection .arrow {
+    transform: rotate(90deg);
+    margin: 0.5rem 0;
+    animation: ruth-arrow-down 2s ease-in-out infinite;
+  }
+  @keyframes ruth-arrow-down {
+    0%, 100% { transform: rotate(90deg) translateX(0); }
+    50% { transform: rotate(90deg) translateX(5px); }
+  }
+  .ruth-intertext .genealogy-strip {
+    flex-direction: column;
+    padding: 2rem 1rem;
+  }
+  .ruth-intertext .genealogy-strip::before {
+    width: 2px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+  }
+  .ruth-intertext .genealogy-arrow {
+    transform: rotate(90deg);
+  }
+  .ruth-intertext .threads-table {
+    font-size: 0.85rem;
+  }
+  .ruth-intertext .threads-table td,
+  .ruth-intertext .threads-table th {
+    padding: 0.75rem 0.5rem;
+  }
+  .ruth-intertext .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Styles */
+
+@media print {
+  .ruth-intertext .connection-card,
+  .ruth-intertext .torah-connection {
+    break-inside: avoid;
+  }
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* Columns may shrink below the width of their longest word on a phone */
+.ruth-intertext .comparison-column { min-width: 0; }
+
+/* The threads table's own header: white on the suite gradient. Under
+   global-v2 (and global-v4) the shared `thead th` background sat on
+   top of it; this lets the page's header show as it was written. */
+.ruth-intertext .threads-table thead th {
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-body);
+  border-top: 0;
+}
+
+/* The comparison lists draw their own bullets and take no indent */
+.ruth-intertext .comparison-column ul { margin-left: 0; }
+.ruth-intertext .comparison-column li { margin-bottom: 0; }
+
+/* Stacked on a phone, each arrow turns to point down. It is sized to
+   its glyph so that it turns in place (as a full-width grid item it
+   swung up over the box above it). */
+@media (max-width: 768px) {
+  .ruth-intertext .torah-connection .arrow {
+    justify-self: center;
+    line-height: 1;
+    margin: 0;
+  }
+}
+
+
+/* ============================================================
+   6. THEOLOGICAL THEMES — ruth-theology.html
+   ============================================================ */
+
+/* Redemption Checklist Visual */
+
+.ruth-theology .redemption-checklist {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.ruth-theology .checklist-header {
+  text-align: center;
+  color: #1e40af;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.ruth-theology .checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.ruth-theology .checklist-item {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px solid #3b82f6;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.ruth-theology .checklist-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+}
+
+.ruth-theology .check-icon {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #10b981;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.ruth-theology .checklist-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e40af;
+  margin-bottom: 0.5rem;
+}
+
+.ruth-theology .checklist-detail {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Before/After Transformation Card */
+
+.ruth-theology .transformation-card {
+  background: white;
+  border: 2px solid #e11d48;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.ruth-theology .transformation-header {
+  background: linear-gradient(135deg, #e11d48 0%, #7209b7 100%);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ruth-theology .transformation-header h4 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.ruth-theology .transformation-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.ruth-theology .before-state,
+.ruth-theology .after-state {
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.ruth-theology .before-state {
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+}
+
+.ruth-theology .after-state {
+  background: #dcfce7;
+  border: 1px solid #10b981;
+}
+
+.ruth-theology .state-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.ruth-theology .before-state .state-label {
+  color: #dc2626;
+}
+
+.ruth-theology .after-state .state-label {
+  color: #059669;
+}
+
+.ruth-theology .transformation-arrow {
+  font-size: 3rem;
+  color: #7209b7;
+  animation: ruth-arrow-pulse 2s infinite;
+}
+
+@keyframes ruth-arrow-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.ruth-theology .hebrew-reference {
+  font-family: var(--font-hebrew);
+  color: #7209b7;
+  font-size: 1.2rem;
+  direction: rtl;
+  unicode-bidi: embed;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Providence Pattern Box */
+
+.ruth-theology .providence-pattern {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0f4ff 100%);
+  border-left: 4px solid #7209b7;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+.ruth-theology .providence-pattern h4 {
+  color: #7209b7;
+  margin-bottom: 1rem;
+}
+
+/* Theology Grid */
+
+.ruth-theology .theology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ruth-theology .theology-point {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.ruth-theology .theology-point:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-color: #7209b7;
+}
+
+.ruth-theology .theology-point h4 {
+  color: #7209b7;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ruth-theology .theology-icon {
+  font-size: 1.5rem;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .ruth-theology .transformation-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ruth-theology .transformation-arrow {
+    transform: rotate(90deg);
+    margin: 1rem 0;
+  }
+  .ruth-theology .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enhanced card variations for visual variety */
+
+.ruth-theology .providence-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+  border: 1px solid #bfdbfe;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ruth-theology .providence-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+
+.ruth-theology .redemption-card {
+  background: linear-gradient(135deg, #fef3f2 0%, #fef9c3 100%);
+  border: 1px solid #fed7aa;
+}
+
+.ruth-theology .inclusion-card {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border: 1px solid #86efac;
+}
+
+.ruth-theology .fullness-card {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3f4f6 100%);
+  border: 1px solid #e9d5ff;
+}
+
+/* Wings Visual for Theology Page */
+
+.ruth-theology .wings-visual-theology {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.ruth-theology .wing-diagram {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-theology .wing-item {
+  text-align: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  flex: 1;
+  max-width: 300px;
+}
+
+/* Character Insight Boxes for Theology */
+
+.ruth-theology .character-theological-insight {
+  background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, #e11d48, #7209b7) 1;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+}
+
+.ruth-theology .character-theological-insight h5 {
+  color: #7209b7;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Abraham Parallel Box */
+
+.ruth-theology .abraham-parallel {
+  background: #fffbeb;
+  border: 2px solid #fbbf24;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-theology .abraham-parallel h4 {
+  color: #d97706;
+  margin-bottom: 1rem;
+}
+
+/* Three Qualifications Visual */
+
+.ruth-theology .qualifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-theology .qualification-card {
+  background: white;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  position: relative;
+}
+
+.ruth-theology .qualification-number {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #3b82f6;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .ruth-theology .wing-diagram {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* The transformation card's heading sits on the gradient bar: white, as
+   the bar's own colour intends (global-v4 gives card headings --text) */
+.ruth-theology .transformation-header h4 { color: #fff; }
+
+/* Stacked on a phone, the arrow between Before and After points down
+   and sits in the middle. Its pulse animates `transform`, which would
+   undo the turn, so the pulse rests at this width. */
+@media (max-width: 768px) {
+  .ruth-theology .transformation-arrow {
+    animation: none;
+    justify-self: center;
+    line-height: 1;
+  }
+}
+
+
+/* ============================================================
+   7. STUDY KIT — ruth-study-kit.html
+   ============================================================ */
+
+/* Journey Tracker */
+
+.ruth-kit .journey-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  margin: 2rem 0;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.ruth-kit .journey-tracker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, #fee2e2 0%, #dbeafe 100%);
+  z-index: 1;
+}
+
+.ruth-kit .journey-point {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  flex: 1;
+  cursor: pointer;
+}
+
+.ruth-kit .journey-point-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #e5e7eb;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .journey-point.active .journey-point-circle,
+.ruth-kit .journey-point:hover .journey-point-circle {
+  border-color: #7209b7;
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 20px rgba(114, 9, 183, 0.3);
+}
+
+/* Session Cards */
+
+.ruth-kit .session-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 2rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-kit .session-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .session-card.session-1::before {
+  background: linear-gradient(180deg, #dc2626, #ef4444);
+}
+
+.ruth-kit .session-card.session-2::before {
+  background: linear-gradient(180deg, #7c3aed, #a78bfa);
+}
+
+.ruth-kit .session-card.session-3::before {
+  background: linear-gradient(180deg, #2563eb, #60a5fa);
+}
+
+.ruth-kit .session-card.session-4::before {
+  background: linear-gradient(180deg, #059669, #34d399);
+}
+
+.ruth-kit .session-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.ruth-kit .session-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ruth-kit .session-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.ruth-kit .session-title h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2937;
+}
+
+.ruth-kit .session-subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* Discovery Journey - Enhanced */
+
+.ruth-kit .discovery-journey {
+  background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #7209b7, #e11d48) 1;
+}
+
+.ruth-kit .discovery-journey h4 {
+  color: #7209b7;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.ruth-kit .discovery-stage {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.ruth-kit .discovery-stage:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 20px rgba(114, 9, 183, 0.15);
+}
+
+.ruth-kit .stage-number {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.ruth-kit .discovery-prompt {
+  font-size: 1.1rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.ruth-kit .discovery-reflection {
+  color: #6b7280;
+  font-style: italic;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid #e5e7eb;
+}
+
+/* Memory Verse */
+
+.ruth-kit .memory-verse {
+  background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
+  padding: 2rem;
+  border-left: 5px solid transparent;
+  border-image: linear-gradient(180deg, #dc2626, #7209b7) 1;
+  margin: 2rem 0;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-kit .memory-verse::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 6rem;
+  color: rgba(114, 9, 183, 0.1);
+  font-family: Georgia, serif;
+}
+
+.ruth-kit .verse-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #1f2937;
+  position: relative;
+  z-index: 2;
+  font-style: italic;
+}
+
+.ruth-kit .verse-reference {
+  display: block;
+  text-align: right;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #7209b7;
+  font-style: normal;
+}
+
+/* Character Insight */
+
+.ruth-kit .character-insight {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #3b82f6;
+}
+
+.ruth-kit .character-insight::after {
+  content: '👤';
+  position: absolute;
+  bottom: -10px;
+  right: 10px;
+  font-size: 3rem;
+  opacity: 0.1;
+}
+
+.ruth-kit .character-insight-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ruth-kit .character-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.ruth-kit .character-name {
+  font-weight: 700;
+  color: #1e40af;
+  font-size: 1.1rem;
+}
+
+.ruth-kit .character-hebrew {
+  font-family: var(--font-hebrew);
+  color: #3b82f6;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Theme Thread */
+
+.ruth-kit .theme-thread {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+  border-radius: 16px;
+  border: 1px solid #fbbf24;
+}
+
+.ruth-kit .theme-marker {
+  text-align: center;
+  padding: 0.75rem;
+  background: white;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .theme-marker:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
+}
+
+.ruth-kit .theme-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.ruth-kit .theme-label {
+  font-weight: 600;
+  color: #92400e;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ruth-kit .theme-hebrew {
+  font-family: var(--font-hebrew);
+  color: #d97706;
+  font-size: 1.1rem;
+  margin-top: 0.25rem;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Harvest Timeline - Fixed */
+
+.ruth-kit .harvest-timeline {
+  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 2px solid #fbbf24;
+}
+
+.ruth-kit .harvest-timeline h3 {
+  color: #92400e;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.ruth-kit .harvest-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .harvest-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.15);
+}
+
+.ruth-kit .timeline-marker {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
+}
+
+.ruth-kit .harvest-item strong {
+  color: #92400e;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.ruth-kit .harvest-item p {
+  color: #78350f;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ruth-kit .activity-card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ruth-kit .activity-card:hover {
+  border-color: #7209b7;
+  background: linear-gradient(135deg, #faf5ff 0%, #fff 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(114, 9, 183, 0.15);
+}
+
+.ruth-kit .activity-type {
+  display: inline-block;
+  background: linear-gradient(135deg, #d4af37 0%, #facc15 100%);
+  color: white;
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+/* Progressive Questions - Complete */
+
+.ruth-kit .question-progression {
+  background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 2px solid #7209b7;
+}
+
+.ruth-kit .question-progression h4 {
+  color: #7209b7;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.ruth-kit .question-level {
+  margin: 1.5rem 0;
+  padding-left: 2rem;
+  position: relative;
+}
+
+.ruth-kit .question-level::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #7209b7 0%, #e11d48 100%);
+}
+
+.ruth-kit .level-label {
+  display: inline-block;
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ruth-kit .question-text {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+.ruth-kit .question-guide {
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+/* Memorization Tip */
+
+.ruth-kit .memorization-tip {
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #92400e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Fullness Journey */
+
+.ruth-kit .fullness-journey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.ruth-kit .fullness-stage {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+
+.ruth-kit .fullness-stage::after {
+  content: '→';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: #7209b7;
+}
+
+.ruth-kit .fullness-stage:last-child::after {
+  display: none;
+}
+
+.ruth-kit .fullness-stage strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.ruth-kit .fullness-stage p {
+  font-family: var(--font-hebrew);
+  font-size: 1.3rem;
+  color: #7209b7;
+  margin: 0.5rem 0;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+.ruth-kit .fullness-stage small {
+  display: block;
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Generational Impact */
+
+.ruth-kit .generational-impact {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.ruth-kit .generational-impact h4 {
+  color: #1e40af;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.ruth-kit .generation-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.ruth-kit .generation-item {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #3b82f6;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .generation-item:hover {
+  background: #3b82f6;
+  color: white;
+  transform: scale(1.05);
+}
+
+.ruth-kit .generation-row span {
+  color: #3b82f6;
+  font-size: 1.5rem;
+}
+
+/* Redemption Framework */
+
+.ruth-kit .redemption-framework {
+  background: linear-gradient(135deg, #fef3f2 0%, #faf5ff 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, #dc2626, #7209b7) 1;
+}
+
+.ruth-kit .redemption-framework h3 {
+  color: #7209b7;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.ruth-kit .redemption-framework h4 {
+  color: #1f2937;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Assessment Card */
+
+.ruth-kit .assessment-card {
+  background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+  border: 2px solid #3b82f6;
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.ruth-kit .assessment-card h3 {
+  color: #1e40af;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.ruth-kit .assessment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  background: white;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .assessment-item:hover {
+  background: #faf5ff;
+  transform: translateX(3px);
+}
+
+.ruth-kit .rating-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ruth-kit .rating-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.ruth-kit .rating-dot:hover {
+  border-color: #7209b7;
+  background: #faf5ff;
+}
+
+.ruth-kit .rating-dot.selected {
+  background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
+  border-color: transparent;
+  color: white;
+}
+
+/* Practicum Weeks */
+
+.ruth-kit .practicum-week {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.ruth-kit .practicum-week:hover {
+  border-color: #7209b7;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(114, 9, 183, 0.1);
+}
+
+.ruth-kit .week-number {
+  display: inline-block;
+  background: #7209b7;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ruth-kit .practicum-week strong {
+  display: block;
+  color: #1f2937;
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+}
+
+.ruth-kit .practicum-week p {
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .ruth-kit .journey-tracker {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .ruth-kit .journey-tracker::before {
+    display: none;
+  }
+  .ruth-kit .theme-thread {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- 5.10 adjustments -------------------------------------- */
+
+/* The harvest timeline uses its own item class (.harvest-item) so that
+   global-v4's .timeline-item rail and dot do not apply to it. */
+
+/* A discovery prompt tints briefly when tapped (ruth-study-kit.js) */
+.ruth-kit .discovery-stage.is-tapped { background: #faf5ff; }
+
+/* --- Pieces the 5.8 page named but never styled ---------------- */
+
+/* Session 2: the four "it happened" moments */
+.ruth-kit .providence-pattern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+.ruth-kit .providence-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--page-accent);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  color: var(--text-soft);
+}
+.ruth-kit .providence-item strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--page-accent-deep);
+}
+
+/* The wings reminder: the Overview page's wings, at rest in a note */
+.ruth-kit .wings-reminder {
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 16px;
+  margin: 1.5rem 0;
+}
+.ruth-kit .wings-reminder h4 { margin-top: 0; }
+.ruth-kit .wings-visual {
+  position: relative;
+  width: 200px;
+  height: 110px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ruth-kit .wing {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  background: linear-gradient(135deg, rgba(114, 9, 183, 0.3) 0%, rgba(225, 29, 72, 0.3) 50%, rgba(212, 175, 55, 0.3) 100%);
+  border: 2px solid rgba(114, 9, 183, 0.2);
+}
+.ruth-kit .wing-left {
+  left: 20px;
+  border-radius: 50% 10% 50% 20%;
+  transform: rotate(-20deg) skewY(-10deg);
+}
+.ruth-kit .wing-right {
+  right: 20px;
+  border-radius: 10% 50% 20% 50%;
+  transform: rotate(20deg) skewY(10deg);
+}
+.ruth-kit .wings-text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-hebrew);
+  font-size: 2.2rem;
+  color: var(--accent-purple);
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Activity cards: title, body and reflection line */
+.ruth-kit .activity-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+.ruth-kit .activity-description { color: var(--text-soft); }
+.ruth-kit .activity-description ul { margin-top: 0.6rem; }
+.ruth-kit .activity-reflection {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-2);
+  border-left: 3px solid var(--page-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+}
+
+/* The generation row wraps on a phone instead of running off the edge */
+@media (max-width: 600px) {
+  .ruth-kit .generation-row { flex-direction: column; gap: 0.5rem; }
+  .ruth-kit .generation-row span { transform: rotate(90deg); line-height: 1; }
+}
+
+/* The four fullness stages sit two by two on a phone (side by side they
+   had no room, and the arrows ran over the text) */
+@media (max-width: 600px) {
+  .ruth-kit .fullness-journey {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+    padding: 1.25rem;
+    align-items: start;
+  }
+  .ruth-kit .fullness-stage::after { display: none; }
+}
+
+
+/* ============================================================
+   8. PRINT
+   ============================================================ */
+@media print {
+  .ruth-study .rainbow-stage-tracker,
+  .ruth-study .page-navigation { display: none; }
+
+  .ruth-kit .session-card,
+  .ruth-kit .activity-card,
+  .ruth-kit .assessment-card { break-inside: avoid-page; box-shadow: none; }
+}

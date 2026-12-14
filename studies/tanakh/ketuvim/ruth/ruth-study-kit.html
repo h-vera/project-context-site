@@ -1,1237 +1,146 @@
 <!DOCTYPE html>
+<!--
+  Book of Ruth study suite — Complete Study Kit — v5.10 template family
+  Path: /studies/tanakh/ketuvim/ruth/ruth-study-kit.html
+
+  Loads  /assets/css/global-v4.css
+         /assets/css/ruth-study.css          suite visual layer, shared by the six Ruth pages
+         /assets/js/page-chassis-v5-10.js
+         /assets/js/nav-component.js         shared, unchanged
+         /assets/js/ruth-study-kit.js        journey tracker and self-assessment dots
+
+  v5.10.0 — Moved from the 5.8 template (global-v2.css + character-page-v5-8.js).
+           Section content is carried over unchanged. Mobile tabs, quick-nav dots and
+           the mini-TOC are driven by #page-section-config at the foot of the page.
+-->
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruth Study Kit | Interactive Learning Journey - Enhanced Edition</title>
   <meta name="description" content="Transform your study of Ruth with this comprehensive kit featuring self-discovery tools, progressive questions, and meaningful activities drawn from deep character insights.">
 
-  <!-- Page Metadata -->
+  <!-- Page metadata -->
   <meta name="profile-type" content="study-kit">
-  <meta name="template-version" content="5.8">
   <meta name="book-id" content="ruth">
   <meta name="study-type" content="interactive-study-kit-enhanced">
   <meta name="page-category" content="biblical-study">
-  
-  <!-- Navigation Context -->
   <meta name="nav-hub" content="tanakh">
   <meta name="nav-section" content="ketuvim">
-  
-  <!-- Content Indicators -->
   <meta name="has-hebrew" content="true">
-  <meta name="has-mobile-tabs" content="true">
   <meta name="session-count" content="4">
+  <meta name="template-version" content="5.10.0">
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Ruth Study Kit – Interactive Learning Journey Enhanced">
+  <!-- Citation metadata (read by the Copy Citation button) -->
+  <meta name="citation-author" content="Project Context">
+  <meta name="citation-title"  content="Ruth Study Kit: Journey of Transformation">
+  <meta name="citation-site"   content="Project Context">
+  <meta name="citation-date"   content="2026">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Ruth Study Kit – Interactive Learning Journey Enhanced">
+  <meta name="twitter:description" content="Transform your study of Ruth with self-discovery tools and meaningful activities.">
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="Ruth Study Kit – Interactive Learning Journey Enhanced">
   <meta property="og:description" content="Transform your study of Ruth with self-discovery tools and meaningful activities.">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://projectcontext.org/studies/tanakh/ketuvim/ruth/ruth-study-kit.html">
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://projectcontext.org/studies/tanakh/ketuvim/ruth/ruth-study-kit.html">
+  <meta property="og:image"       content="https://projectcontext.org/assets/images/og-cosmic-eye-home.jpg">
 
-  <!-- Preload Critical Resources -->
-  <link rel="preload" href="/assets/css/global-v2.css" as="style">
-  <link rel="preload" href="/assets/css/mobile-tabs-v5-8.css" as="style">
-  <link rel="preload" href="/assets/js/character-page-v5-8.js" as="script">
-  
-  <!-- Canonical URL -->
+  <!-- Canonical -->
   <link rel="canonical" href="https://projectcontext.org/studies/tanakh/ketuvim/ruth/ruth-study-kit.html">
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="/assets/css/global-v2.css">
-  <!-- v5.8 Mobile Tabs CSS -->
-  <link rel="stylesheet" href="/assets/css/mobile-tabs-v5-8.css">
-  <link rel="stylesheet" href="/assets/css/mobile-tabs-patch.css">
-
-  <!-- Page-specific styles -->
-  <style>
-    /* ============================================
-       RUTH STUDY KIT - ENHANCED STYLES v5.8
-       ============================================ */
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.6;
-      color: #1f2937;
-      background: #fafafa;
-      margin: 0;
-      padding: 0;
-      padding-top: 70px; /* Account for fixed nav */
-    }
-
-    .content-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem;
-      padding-top: 2rem !important;
-    }
-
-    /* Fix navigation positioning */
-    nav#main-nav {
-      position: fixed;
-      top: 0 !important;
-      left: 0;
-      right: 0;
-      width: 100%;
-      z-index: 1000;
-      min-height: 70px;
-      padding: 1rem 2rem;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .nav-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 50px;
-    }
-
-    /* Reading Progress Bar */
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #7209b7 0%, #e11d48 100%);
-      z-index: 1002;
-      transition: width 0.3s ease;
-      width: 0%;
-    }
-
-    /* Quick Navigation Sidebar */
-    .quick-nav-sidebar {
-      position: fixed;
-      right: 30px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .quick-nav-item {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #e5e7eb;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .quick-nav-item:hover {
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      transform: scale(1.3);
-    }
-
-    .quick-nav-item.active {
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      transform: scale(1.5);
-      box-shadow: 0 0 0 4px rgba(114, 9, 183, 0.2);
-    }
-
-    .quick-nav-item::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 25px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #1f2937;
-      color: white;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .quick-nav-item:hover::after {
-      opacity: 1;
-    }
-
-    /* Hero Section */
-    .hero-section {
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      padding: 4rem 2rem;
-      border-radius: 24px;
-      margin-bottom: 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-section::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-      animation: float 6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(180deg); }
-    }
-
-    .hero-title {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-subtitle {
-      font-size: 1.2rem;
-      opacity: 0.95;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hebrew-large {
-      font-family: 'Times New Roman', serif;
-      font-size: 3rem;
-      display: inline-block;
-      margin-right: 1rem;
-    }
-
-    /* Journey Tracker */
-    .journey-tracker {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      margin: 2rem 0;
-      position: relative;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
-
-    .journey-tracker::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 10%;
-      right: 10%;
-      height: 3px;
-      background: linear-gradient(90deg, #fee2e2 0%, #dbeafe 100%);
-      z-index: 1;
-    }
-
-    .journey-point {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .journey-point-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: white;
-      border: 3px solid #e5e7eb;
-      margin: 0 auto 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      transition: all 0.3s ease;
-    }
-
-    .journey-point.active .journey-point-circle,
-    .journey-point:hover .journey-point-circle {
-      border-color: #7209b7;
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      transform: scale(1.1);
-      box-shadow: 0 4px 20px rgba(114, 9, 183, 0.3);
-    }
-
-    /* Session Cards */
-    .session-card {
-      background: white;
-      border-radius: 20px;
-      padding: 2.5rem;
-      margin: 2rem 0;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .session-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 5px;
-      transition: all 0.3s ease;
-    }
-
-    .session-card.session-1::before { background: linear-gradient(180deg, #dc2626, #ef4444); }
-    .session-card.session-2::before { background: linear-gradient(180deg, #7c3aed, #a78bfa); }
-    .session-card.session-3::before { background: linear-gradient(180deg, #2563eb, #60a5fa); }
-    .session-card.session-4::before { background: linear-gradient(180deg, #059669, #34d399); }
-
-    .session-card:hover {
-      transform: translateX(5px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-    }
-
-    .session-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .session-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      font-weight: 700;
-      font-size: 1.2rem;
-    }
-
-    .session-title h3 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: #1f2937;
-    }
-
-    .session-subtitle {
-      color: #6b7280;
-      font-size: 0.95rem;
-      margin-top: 0.25rem;
-    }
-
-    /* Discovery Journey - Enhanced */
-    .discovery-journey {
-      background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
-      border-radius: 20px;
-      padding: 2rem;
-      margin: 2rem 0;
-      border: 2px solid transparent;
-      border-image: linear-gradient(135deg, #7209b7, #e11d48) 1;
-    }
-
-    .discovery-journey h4 {
-      color: #7209b7;
-      margin-bottom: 1.5rem;
-      font-size: 1.3rem;
-    }
-
-    .discovery-stage {
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin: 1rem 0;
-      position: relative;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-
-    .discovery-stage:hover {
-      transform: translateX(5px);
-      box-shadow: 0 4px 20px rgba(114, 9, 183, 0.15);
-    }
-
-    .stage-number {
-      position: absolute;
-      top: -12px;
-      left: 20px;
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    .discovery-prompt {
-      font-size: 1.1rem;
-      color: #1f2937;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-    }
-
-    .discovery-reflection {
-      color: #6b7280;
-      font-style: italic;
-      margin-top: 0.5rem;
-      padding-left: 1rem;
-      border-left: 3px solid #e5e7eb;
-    }
-
-    /* Memory Verse */
-    .memory-verse {
-      background: linear-gradient(135deg, #faf5ff 0%, #fef3f2 100%);
-      padding: 2rem;
-      border-left: 5px solid transparent;
-      border-image: linear-gradient(180deg, #dc2626, #7209b7) 1;
-      margin: 2rem 0;
-      border-radius: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .memory-verse::before {
-      content: '"';
-      position: absolute;
-      top: -20px;
-      left: 20px;
-      font-size: 6rem;
-      color: rgba(114, 9, 183, 0.1);
-      font-family: Georgia, serif;
-    }
-
-    .verse-text {
-      font-size: 1.15rem;
-      line-height: 1.8;
-      color: #1f2937;
-      position: relative;
-      z-index: 2;
-      font-style: italic;
-    }
-
-    .verse-reference {
-      display: block;
-      text-align: right;
-      margin-top: 1rem;
-      font-weight: 700;
-      color: #7209b7;
-      font-style: normal;
-    }
-
-    /* Character Insight */
-    .character-insight {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin: 1.5rem 0;
-      position: relative;
-      overflow: hidden;
-      border: 2px solid #3b82f6;
-    }
-
-    .character-insight::after {
-      content: '👤';
-      position: absolute;
-      bottom: -10px;
-      right: 10px;
-      font-size: 3rem;
-      opacity: 0.1;
-    }
-
-    .character-insight-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .character-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .character-name {
-      font-weight: 700;
-      color: #1e40af;
-      font-size: 1.1rem;
-    }
-
-    .character-hebrew {
-      font-family: 'Times New Roman', serif;
-      color: #3b82f6;
-      font-size: 1rem;
-      margin-left: 0.5rem;
-      direction: rtl;
-      unicode-bidi: embed;
-    }
-
-    /* Theme Thread */
-    .theme-thread {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0;
-      padding: 1.5rem;
-      background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
-      border-radius: 16px;
-      border: 1px solid #fbbf24;
-    }
-
-    .theme-marker {
-      text-align: center;
-      padding: 0.75rem;
-      background: white;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-
-    .theme-marker:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
-    }
-
-    .theme-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .theme-label {
-      font-weight: 600;
-      color: #92400e;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .theme-hebrew {
-      font-family: 'Times New Roman', serif;
-      color: #d97706;
-      font-size: 1.1rem;
-      margin-top: 0.25rem;
-      direction: rtl;
-      unicode-bidi: embed;
-    }
-
-    /* Harvest Timeline - Fixed */
-    .harvest-timeline {
-      background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
-      border-radius: 16px;
-      padding: 2rem;
-      margin: 2rem 0;
-      border: 2px solid #fbbf24;
-    }
-
-    .harvest-timeline h3 {
-      color: #92400e;
-      margin-bottom: 1.5rem;
-      font-size: 1.5rem;
-    }
-
-    .timeline-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin: 1.5rem 0;
-      padding: 1rem;
-      background: white;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-    }
-
-    .timeline-item:hover {
-      transform: translateX(5px);
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.15);
-    }
-
-    .timeline-marker {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
-    }
-
-    .timeline-item strong {
-      color: #92400e;
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 1.1rem;
-    }
-
-    .timeline-item p {
-      color: #78350f;
-      margin: 0;
-      line-height: 1.5;
-    }
-    .activity-card {
-      background: white;
-      border: 2px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin: 1.5rem 0;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .activity-card:hover {
-      border-color: #7209b7;
-      background: linear-gradient(135deg, #faf5ff 0%, #fff 100%);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(114, 9, 183, 0.15);
-    }
-
-    .activity-type {
-      display: inline-block;
-      background: linear-gradient(135deg, #d4af37 0%, #facc15 100%);
-      color: white;
-      padding: 0.35rem 1rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 1rem;
-    }
-
-    /* Progressive Questions - Complete */
-    .question-progression {
-      background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
-      border-radius: 20px;
-      padding: 2rem;
-      margin: 2rem 0;
-      border: 2px solid #7209b7;
-    }
-
-    .question-progression h4 {
-      color: #7209b7;
-      margin-bottom: 1.5rem;
-      font-size: 1.3rem;
-    }
-
-    .question-level {
-      margin: 1.5rem 0;
-      padding-left: 2rem;
-      position: relative;
-    }
-
-    .question-level::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: linear-gradient(180deg, #7209b7 0%, #e11d48 100%);
-    }
-
-    .level-label {
-      display: inline-block;
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      padding: 0.25rem 0.75rem;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .question-text {
-      font-size: 1.05rem;
-      color: #1f2937;
-      margin: 0.5rem 0;
-      font-weight: 500;
-    }
-
-    .question-guide {
-      color: #6b7280;
-      font-size: 0.9rem;
-      font-style: italic;
-      margin-top: 0.25rem;
-    }
-
-    /* Memorization Tip */
-    .memorization-tip {
-      background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
-      padding: 0.75rem;
-      border-radius: 8px;
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: #92400e;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Fullness Journey */
-    .fullness-journey {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      margin: 2rem 0;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      position: relative;
-    }
-
-    .fullness-stage {
-      text-align: center;
-      flex: 1;
-      position: relative;
-    }
-
-    .fullness-stage::after {
-      content: '→';
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1.5rem;
-      color: #7209b7;
-    }
-
-    .fullness-stage:last-child::after {
-      display: none;
-    }
-
-    .fullness-stage strong {
-      display: block;
-      font-size: 1.1rem;
-      color: #1f2937;
-      margin-bottom: 0.5rem;
-    }
-
-    .fullness-stage p {
-      font-family: 'Times New Roman', serif;
-      font-size: 1.3rem;
-      color: #7209b7;
-      margin: 0.5rem 0;
-      direction: rtl;
-      unicode-bidi: embed;
-    }
-
-    .fullness-stage small {
-      display: block;
-      color: #6b7280;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-
-    /* Generational Impact */
-    .generational-impact {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border-radius: 20px;
-      padding: 2rem;
-      margin: 2rem 0;
-      text-align: center;
-    }
-
-    .generational-impact h4 {
-      color: #1e40af;
-      margin-bottom: 1.5rem;
-      font-size: 1.3rem;
-    }
-
-    .generation-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 2rem;
-      margin: 1.5rem 0;
-    }
-
-    .generation-item {
-      padding: 0.75rem 1.5rem;
-      background: white;
-      border-radius: 12px;
-      border: 2px solid #3b82f6;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .generation-item:hover {
-      background: #3b82f6;
-      color: white;
-      transform: scale(1.05);
-    }
-
-    .generation-row span {
-      color: #3b82f6;
-      font-size: 1.5rem;
-    }
-
-    /* Redemption Framework */
-    .redemption-framework {
-      background: linear-gradient(135deg, #fef3f2 0%, #faf5ff 100%);
-      border-radius: 20px;
-      padding: 2.5rem;
-      margin: 3rem 0;
-      border: 3px solid transparent;
-      border-image: linear-gradient(135deg, #dc2626, #7209b7) 1;
-    }
-
-    .redemption-framework h3 {
-      color: #7209b7;
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .redemption-framework h4 {
-      color: #1f2937;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Assessment Card */
-    .assessment-card {
-      background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
-      border: 2px solid #3b82f6;
-      border-radius: 20px;
-      padding: 2rem;
-      margin: 2rem 0;
-    }
-
-    .assessment-card h3 {
-      color: #1e40af;
-      margin-bottom: 1.5rem;
-      font-size: 1.8rem;
-    }
-
-    .assessment-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem;
-      margin: 0.5rem 0;
-      background: white;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-    }
-
-    .assessment-item:hover {
-      background: #faf5ff;
-      transform: translateX(3px);
-    }
-
-    .rating-dots {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .rating-dot {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid #e5e7eb;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: #9ca3af;
-    }
-
-    .rating-dot:hover {
-      border-color: #7209b7;
-      background: #faf5ff;
-    }
-
-    .rating-dot.selected {
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      border-color: transparent;
-      color: white;
-    }
-
-    /* Practicum Weeks */
-    .practicum-week {
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin: 1rem 0;
-      border: 2px solid #e5e7eb;
-      transition: all 0.3s ease;
-    }
-
-    .practicum-week:hover {
-      border-color: #7209b7;
-      transform: translateX(5px);
-      box-shadow: 0 4px 12px rgba(114, 9, 183, 0.1);
-    }
-
-    .week-number {
-      display: inline-block;
-      background: #7209b7;
-      color: white;
-      padding: 0.25rem 0.75rem;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .practicum-week strong {
-      display: block;
-      color: #1f2937;
-      font-size: 1.1rem;
-      margin: 0.5rem 0;
-    }
-
-    .practicum-week p {
-      color: #4b5563;
-      line-height: 1.5;
-    }
-
-    /* Theological Cards */
-    .theology-card {
-      background: white;
-      border-radius: 20px;
-      padding: 2.5rem;
-      margin: 2rem 0;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
-
-    .theology-card h3 {
-      color: #1f2937;
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* CTA Grid */
-    .cta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin: 2rem 0;
-    }
-
-    .cta-button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1.5rem;
-      background: linear-gradient(135deg, 
-        rgba(255,255,255,0.95) 0%, 
-        rgba(255,255,255,0.8) 50%, 
-        rgba(255,255,255,0.95) 100%);
-      backdrop-filter: blur(10px);
-      border: 2px solid transparent;
-      border-radius: 20px;
-      text-decoration: none;
-      color: #1f2937;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 
-        0 4px 20px rgba(0,0,0,0.08),
-        inset 0 1px 0 rgba(255,255,255,0.9),
-        inset 0 -1px 0 rgba(255,255,255,0.6);
-    }
-
-    .cta-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(255,255,255,0.4) 50%, 
-        transparent 100%);
-      transition: left 0.6s ease;
-    }
-
-    .cta-button:hover::before {
-      left: 100%;
-    }
-
-    .cta-button:hover {
-      transform: translateY(-8px) scale(1.02);
-      background: linear-gradient(135deg, 
-        rgba(114, 9, 183, 0.95) 0%, 
-        rgba(225, 29, 72, 0.9) 50%, 
-        rgba(114, 9, 183, 0.95) 100%);
-      color: white;
-      border-color: rgba(255,255,255,0.3);
-      box-shadow: 
-        0 12px 40px rgba(114, 9, 183, 0.3),
-        inset 0 1px 0 rgba(255,255,255,0.2),
-        inset 0 -1px 0 rgba(255,255,255,0.1);
-    }
-
-    .cta-button small {
-      font-size: 0.85rem;
-      font-weight: 400;
-      opacity: 0.8;
-      margin-top: 0.5rem;
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    /* Bibliography Section */
-    .bibliography-section {
-      margin: 3rem 0 2rem 0;
-      border: 2px solid #e5e7eb;
-      border-radius: 16px;
-      overflow: hidden;
-      background: white;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
-
-    .bibliography-section summary {
-      padding: 0;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .bibliography-section summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .bibliography-header {
-      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-      padding: 2rem;
-      border-bottom: 2px solid #e5e7eb;
-      transition: all 0.3s ease;
-    }
-
-    .bibliography-section:hover .bibliography-header {
-      background: linear-gradient(135deg, #faf5ff 0%, #f3f4f6 100%);
-    }
-
-    .bibliography-inner {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .bibliography-icon {
-      font-size: 2rem;
-      color: #7209b7;
-    }
-
-    .bibliography-text {
-      flex: 1;
-    }
-
-    .bibliography-title {
-      margin: 0;
-      font-size: 1.5rem;
-      color: #1f2937;
-      font-weight: 700;
-    }
-
-    .bibliography-subtitle {
-      margin: 0.25rem 0 0 0;
-      color: #6b7280;
-      font-size: 0.95rem;
-    }
-
-    .expand-indicator {
-      font-size: 1.5rem;
-      color: #7209b7;
-      transition: transform 0.3s ease;
-    }
-
-    .bibliography-section[open] .expand-indicator {
-      transform: rotate(180deg);
-    }
-
-    .bibliography-content {
-      padding: 2rem;
-      background: white;
-    }
-
-    .source-category {
-      margin-bottom: 2.5rem;
-    }
-
-    .source-category h4 {
-      color: #7209b7;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid #e5e7eb;
-    }
-
-    .source-entry {
-      margin-bottom: 1.5rem;
-      padding: 1.5rem;
-      background: #fafafa;
-      border-radius: 12px;
-      border-left: 4px solid #7209b7;
-    }
-
-    /* Back to Top Button */
-    .back-to-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, #7209b7 0%, #e11d48 100%);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      text-decoration: none;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-      z-index: 100;
-      box-shadow: 0 4px 20px rgba(114, 9, 183, 0.3);
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .back-to-top:hover {
-      transform: translateY(-5px) scale(1.1);
-      box-shadow: 0 8px 30px rgba(114, 9, 183, 0.4);
-    }
-
-    /* Animations */
-    .animate-on-scroll {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.6s ease;
-    }
-
-    .animate-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Additional v5.8 compatibility styles */
-    .key-insight {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      padding: 1.5rem;
-      border-radius: 12px;
-      border-left: 4px solid #3b82f6;
-      margin-top: 1.5rem;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 1400px) {
-      .quick-nav-sidebar {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .journey-tracker {
-        flex-direction: column;
-        gap: 2rem;
-      }
-
-      .journey-tracker::before {
-        display: none;
-      }
-
-      .theme-thread {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .cta-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-title {
-        font-size: 2rem;
-      }
-
-      .hebrew-large {
-        font-size: 2.5rem;
-      }
-
-      /* Adjust padding for mobile */
-      body {
-        padding-top: 60px;
-      }
-
-      nav#main-nav {
-        min-height: 60px;
-        padding: 0.75rem 1rem;
-      }
-
-      .content-section {
-        padding: 1rem;
-      }
-    }
-  </style>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/SBL_Hebrew.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Stylesheets: global-v4, then the Ruth suite layer. Do not add global-v2.css or the mobile-tabs files. -->
+  <link rel="preload"    href="/assets/css/global-v4.css?v=4.0.0" as="style">
+  <link rel="stylesheet" href="/assets/css/global-v4.css?v=4.0.0">
+  <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.0.0">
 </head>
-<body class="study-kit ruth-study" dir="ltr">
-  <!-- Accessibility Skip Link -->
+<body class="book-study ruth-study ruth-kit" data-theme="purple" dir="ltr">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation will be inserted here by JavaScript -->
-  <nav id="main-nav" aria-label="Main navigation">
-    <!-- Navigation will be dynamically loaded -->
-  </nav>
+  <!-- Reading progress -->
+  <div class="reading-progress"></div>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay"></div>
+  <!-- Navigation injected by nav-component.js -->
+  <div id="nav-placeholder"></div>
 
-  <!-- Reading Progress Bar -->
-  <div class="reading-progress" id="reading-progress"></div>
+  <!-- Quick nav dots (desktop, 1400px and up): filled in by the chassis -->
+  <div class="quick-nav-sidebar" aria-label="Section navigation"></div>
 
-  <!-- Quick Navigation Sidebar (Desktop only) -->
-  <div class="quick-nav-sidebar" aria-label="Section navigation">
-    <div class="quick-nav-item" data-label="Introduction" data-target="#introduction"></div>
-    <div class="quick-nav-item" data-label="Session 1" data-target="#session1"></div>
-    <div class="quick-nav-item" data-label="Session 2" data-target="#session2"></div>
-    <div class="quick-nav-item" data-label="Session 3" data-target="#session3"></div>
-    <div class="quick-nav-item" data-label="Session 4" data-target="#session4"></div>
-    <div class="quick-nav-item" data-label="Redemption" data-target="#redemption"></div>
-    <div class="quick-nav-item" data-label="Assessment" data-target="#assessment"></div>
-    <div class="quick-nav-item" data-label="Resources" data-target="#resources"></div>
-  </div>
+  <!-- Hero: carries the page title (global-v4.css section L) -->
+  <header class="book-hero">
+    <span class="hero-dust" aria-hidden="true"></span>
+    <span class="hero-sweep" aria-hidden="true"></span>
+    <div class="book-hero-inner">
+      <div class="eyebrow">Project Context · Tanakh · Ketuvim</div>
+      <div class="hero-hebrew" lang="he">רוּת</div>
+      <h1 id="page-title" data-book="ruth">Ruth: <em>Journey of Transformation</em></h1>
+      <p class="hero-sub">A four-session interactive study that moves from emptiness to fullness, from exile to belonging, from reasonable choices to radical faith.</p>
+      <div class="hero-badges" aria-label="About this study">
+        <span class="hbadge accent">Study Kit</span>
+        <span class="hbadge">Ketuvim · Writings</span>
+        <span class="hbadge">4 Sessions</span>
+        <span class="hbadge">Judges Period</span>
+      </div>
+    </div>
+  </header>
 
   <main id="main-content" class="content-section" role="main" aria-label="Ruth Study Kit">
 
-    <!-- Hero Section -->
-    <div class="hero-section animate-on-scroll" id="introduction">
-      <h1 class="hero-title">
-        <span class="hebrew-large">רוּת</span>
-        Ruth: Journey of Transformation
-      </h1>
-      <p class="hero-subtitle">
-        A four-session interactive study that moves from emptiness to fullness, 
-        from exile to belonging, from reasonable choices to radical faith.
-      </p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> ›
+      <a href="/studies/">Studies</a> ›
+      <a href="/studies/tanakh/">Tanakh</a> ›
+      <a href="/studies/tanakh/ketuvim/">Ketuvim</a> ›
+      <a href="/studies/tanakh/ketuvim/ruth/">Ruth</a> ›
+      Study Kit
+    </nav>
+
+    <!-- Page tabs: the six pages of the Ruth study, same order on every page -->
+    <nav class="rainbow-stage-tracker" aria-label="Book of Ruth study pages">
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-overview.html" class="stage-dot">Overview</a>
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-literary.html" class="stage-dot">Literary Design</a>
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-wordplay.html" class="stage-dot">Hebrew Wordplay</a>
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-intertext.html" class="stage-dot">Biblical Connections</a>
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-theology.html" class="stage-dot">Theological Themes</a>
+      <a href="/studies/tanakh/ketuvim/ruth/ruth-study-kit.html" class="stage-dot current" aria-current="page">Study Kit</a>
+    </nav>
+
+    <!-- Reading time (filled in by the chassis) and one-line summary -->
+    <div class="reading-stamp">
+      <div class="stamp-meta">
+        <strong data-reading-time>~10 min</strong>
+        <span>read</span>
+      </div>
+      <div class="stamp-tldr">
+        This study kit isn't just about learning Ruth's story—it's about finding yourself in it.
+      </div>
     </div>
 
-    <!-- Journey Tracker -->
-    <div class="journey-tracker animate-on-scroll">
+    <!-- Section jumps. Phones use the bottom tab strip instead. -->
+    <nav class="mini-toc" aria-label="Section navigation">
+      <span class="mini-toc-label">Sections</span>
+      <a href="#introduction">Intro</a>
+      <a href="#session1">Session 1</a>
+      <a href="#session2">Session 2</a>
+      <a href="#session3">Session 3</a>
+      <a href="#session4">Session 4</a>
+      <a href="#redemption">Redemption</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#resources">Characters</a>
+      <a href="#bibliography">Sources</a>
+    </nav>
+
+<!-- Journey Tracker -->
+    <div class="journey-tracker" id="introduction" data-reveal-children>
       <div class="journey-point" data-session="1">
         <div class="journey-point-circle">🌾</div>
         <strong>Emptiness</strong>
@@ -1255,23 +164,23 @@
     </div>
 
     <!-- Harvest Timeline Context -->
-    <div class="harvest-timeline animate-on-scroll">
+    <div class="harvest-timeline" data-reveal-children>
       <h3>📅 The Harvest Timeline: A Journey of Redemption</h3>
-      <div class="timeline-item">
+      <div class="harvest-item">
         <div class="timeline-marker">🌾</div>
         <div>
           <strong>Barley Harvest Begins (1:22)</strong> - Passover Season
           <p>The story opens at redemption time—when Israel remembers their exodus from slavery</p>
         </div>
       </div>
-      <div class="timeline-item">
+      <div class="harvest-item">
         <div class="timeline-marker">⏳</div>
         <div>
           <strong>Seven Weeks of Transformation</strong> - The Counting
           <p>Ruth gleans through the entire harvest season—complete transformation takes time</p>
         </div>
       </div>
-      <div class="timeline-item">
+      <div class="harvest-item">
         <div class="timeline-marker">🌾</div>
         <div>
           <strong>Wheat Harvest Ends (2:23)</strong> - Feast of Weeks/Pentecost
@@ -1281,11 +190,11 @@
     </div>
 
     <!-- Introduction Card -->
-    <div class="theology-card animate-on-scroll">
+    <div class="theology-card">
       <h3>Your Journey Through Ruth</h3>
       <p>This study kit isn't just about learning Ruth's story—it's about finding yourself in it. Each session builds on the last, weaving together personal discovery, theological insight, and practical application.</p>
 
-      <div class="discovery-journey">
+      <div class="discovery-journey" data-reveal-children>
         <h4>What You'll Discover</h4>
         <div class="discovery-stage">
           <span class="stage-number">Personal</span>
@@ -1306,7 +215,7 @@
     </div>
 
     <!-- Session 1 -->
-    <div class="session-card session-1 animate-on-scroll" id="session1">
+    <div class="session-card session-1" id="session1">
       <div class="session-header">
         <div class="session-number">1</div>
         <div class="session-title">
@@ -1315,7 +224,7 @@
         </div>
       </div>
 
-      <div class="memory-verse">
+      <div class="memory-verse" data-reveal>
         <div class="verse-text">
           "But Ruth said, 'Do not urge me to leave you or to return from following you. For where you go I will go, and where you lodge I will lodge. Your people shall be my people, and your God my God.'"
         </div>
@@ -1325,7 +234,7 @@
         </div>
       </div>
 
-      <div class="character-insight">
+      <div class="character-insight" data-reveal>
         <div class="character-insight-header">
           <div class="character-icon">📜</div>
           <div>
@@ -1337,7 +246,7 @@
         <p><em>Reflection: What happens when we claim "God is King" but live in practical exile from His purposes?</em></p>
       </div>
 
-      <div class="theme-thread">
+      <div class="theme-thread" data-reveal-children>
         <div class="theme-marker">
           <span class="theme-icon">💔</span>
           <div class="theme-label">Emptiness</div>
@@ -1360,7 +269,7 @@
         </div>
       </div>
 
-      <div class="character-insight">
+      <div class="character-insight" data-reveal>
         <div class="character-insight-header">
           <div class="character-icon">👤</div>
           <div>
@@ -1371,7 +280,7 @@
         <p>Orpah's reasonable return home (1:14) isn't condemned—she represents normal, expected behavior. This makes Ruth's choice extraordinary, not inevitable. Proximity to God's people doesn't guarantee participation in God's purposes; that requires costly choice.</p>
       </div>
 
-      <div class="discovery-journey">
+      <div class="discovery-journey" data-reveal-children>
         <h4>Personal Discovery: Your Crossroads</h4>
         <div class="discovery-stage">
           <span class="stage-number">1</span>
@@ -1390,7 +299,7 @@
         </div>
       </div>
 
-      <div class="activity-card">
+      <div class="activity-card" data-reveal>
         <span class="activity-type">Meaningful Exercise</span>
         <h5 class="activity-title">The Bitter Name</h5>
         <div class="activity-description">
@@ -1401,7 +310,7 @@
         </div>
       </div>
 
-      <div class="question-progression">
+      <div class="question-progression" data-reveal-children>
         <h4>Progressive Questions</h4>
         <div class="question-level">
           <span class="level-label">Observe</span>
@@ -1422,7 +331,7 @@
     </div>
 
     <!-- Session 2 -->
-    <div class="session-card session-2 animate-on-scroll" id="session2">
+    <div class="session-card session-2" id="session2">
       <div class="session-header">
         <div class="session-number">2</div>
         <div class="session-title">
@@ -1431,7 +340,7 @@
         </div>
       </div>
 
-      <div class="memory-verse">
+      <div class="memory-verse" data-reveal>
         <div class="verse-text">
           "May the LORD reward you for your deeds, and may you have a full reward from the LORD, the God of Israel, under whose wings you have come to take refuge."
         </div>
@@ -1441,7 +350,7 @@
         </div>
       </div>
 
-      <div class="providence-pattern">
+      <div class="providence-pattern" data-reveal-children>
         <div class="providence-item">
           <strong>"It happened" (1:1)</strong>
           There was a famine—seeming disaster
@@ -1463,7 +372,7 @@
         The narrator winks at us: There are no coincidences in God's story
       </p>
 
-      <div class="wings-reminder">
+      <div class="wings-reminder" data-reveal>
         <div class="wings-visual">
           <div class="wing wing-left"></div>
           <div class="wing wing-right"></div>
@@ -1472,7 +381,7 @@
         <p><strong>Wings Watch:</strong> Notice how God's wings (2:12) become human actions throughout the story.</p>
       </div>
 
-      <div class="character-insight">
+      <div class="character-insight" data-reveal>
         <div class="character-insight-header">
           <div class="character-icon">👤</div>
           <div>
@@ -1483,7 +392,7 @@
         <p>When Boaz says Ruth left "father, mother, and birthplace" (2:11), he echoes God's call to Abraham (Gen 12:1). He recognizes Abrahamic-level faith in a Moabite woman, seeing beyond ethnicity to covenant faith. His generosity exceeds law requirements—grace, not mere compliance.</p>
       </div>
 
-      <div class="theme-thread">
+      <div class="theme-thread" data-reveal-children>
         <div class="theme-marker">
           <span class="theme-icon">👁️</span>
           <div class="theme-label">Providence</div>
@@ -1506,7 +415,7 @@
         </div>
       </div>
 
-      <div class="activity-card">
+      <div class="activity-card" data-reveal>
         <span class="activity-type">Community Practice</span>
         <h5 class="activity-title">Creating Modern Gleaning Fields</h5>
         <div class="activity-description">
@@ -1523,7 +432,7 @@
         </div>
       </div>
 
-      <div class="activity-card">
+      <div class="activity-card" data-reveal>
         <span class="activity-type">Week-Long Practice</span>
         <h5 class="activity-title">Providence Journal</h5>
         <div class="activity-description">
@@ -1534,7 +443,7 @@
         </div>
       </div>
 
-      <div class="discovery-journey">
+      <div class="discovery-journey" data-reveal-children>
         <h4>Personal Discovery: Recognizing Providence</h4>
         <div class="discovery-stage">
           <span class="stage-number">1</span>
@@ -1553,7 +462,7 @@
         </div>
       </div>
 
-      <div class="question-progression">
+      <div class="question-progression" data-reveal-children>
         <h4>Progressive Questions</h4>
         <div class="question-level">
           <span class="level-label">Observe</span>
@@ -1574,7 +483,7 @@
     </div>
 
     <!-- Session 3 -->
-    <div class="session-card session-3 animate-on-scroll" id="session3">
+    <div class="session-card session-3" id="session3">
       <div class="session-header">
         <div class="session-number">3</div>
         <div class="session-title">
@@ -1583,7 +492,7 @@
         </div>
       </div>
 
-      <div class="memory-verse">
+      <div class="memory-verse" data-reveal>
         <div class="verse-text">
           "And now, my daughter, do not fear. I will do for you all that you ask, for all my fellow townsmen know that you are a worthy woman."
         </div>
@@ -1593,7 +502,7 @@
         </div>
       </div>
 
-      <div class="wings-reminder">
+      <div class="wings-reminder" data-reveal>
         <h4>The Wings Progression: From Prayer to Participation</h4>
         <div style="margin: 1.5rem 0;">
           <p><strong>1. Divine Wings (2:12):</strong> "under whose wings you have come for refuge"</p>
@@ -1605,7 +514,7 @@
         </p>
       </div>
 
-      <div class="character-insight">
+      <div class="character-insight" data-reveal>
         <div class="character-insight-header">
           <div class="character-icon">👤</div>
           <div>
@@ -1616,7 +525,7 @@
         <p>Naomi transforms from bitter passivity to strategic hope. Her plan echoes Tamar with Judah (Gen 38)—marginalized women becoming redemption catalysts through bold action. She's moved from "Call me Mara" to engineering restoration. Sometimes faith requires holy scheming.</p>
       </div>
 
-      <div class="theme-thread">
+      <div class="theme-thread" data-reveal-children>
         <div class="theme-marker">
           <span class="theme-icon">🌙</span>
           <div class="theme-label">Risk</div>
@@ -1639,7 +548,7 @@
         </div>
       </div>
 
-      <div class="activity-card">
+      <div class="activity-card" data-reveal>
         <span class="activity-type">Faith Practice</span>
         <h5 class="activity-title">The Bold Ask</h5>
         <div class="activity-description">
@@ -1650,7 +559,7 @@
         </div>
       </div>
 
-      <div class="discovery-journey">
+      <div class="discovery-journey" data-reveal-children>
         <h4>Personal Discovery: From Prayer to Action</h4>
         <div class="discovery-stage">
           <span class="stage-number">1</span>
@@ -1669,7 +578,7 @@
         </div>
       </div>
 
-      <div class="question-progression">
+      <div class="question-progression" data-reveal-children>
         <h4>Progressive Questions</h4>
         <div class="question-level">
           <span class="level-label">Observe</span>
@@ -1690,7 +599,7 @@
     </div>
 
     <!-- Session 4 -->
-    <div class="session-card session-4 animate-on-scroll" id="session4">
+    <div class="session-card session-4" id="session4">
       <div class="session-header">
         <div class="session-number">4</div>
         <div class="session-title">
@@ -1699,7 +608,7 @@
         </div>
       </div>
 
-      <div class="memory-verse">
+      <div class="memory-verse" data-reveal>
         <div class="verse-text">
           "Then the women said to Naomi, 'Blessed be the LORD, who has not left you this day without a redeemer... He shall be to you a restorer of life and a nourisher of your old age.'"
         </div>
@@ -1709,7 +618,7 @@
         </div>
       </div>
 
-      <div class="fullness-journey">
+      <div class="fullness-journey" data-reveal-children>
         <div class="fullness-stage">
           <strong>Empty</strong>
           <p>רֵיקָם</p>
@@ -1732,7 +641,7 @@
         </div>
       </div>
 
-      <div class="character-insight">
+      <div class="character-insight" data-reveal>
         <div class="character-insight-header">
           <div class="character-icon">👤</div>
           <div>
@@ -1743,7 +652,7 @@
         <p>The nearer kinsman remains nameless—his self-protection erases him from history. He chose property over people, inheritance over inclusion. Meanwhile, Boaz's costly redemption secures eternal remembrance. Self-preservation leads to erasure; self-sacrifice leads to legacy.</p>
       </div>
 
-      <div class="theme-thread">
+      <div class="theme-thread" data-reveal-children>
         <div class="theme-marker">
           <span class="theme-icon">⚖️</span>
           <div class="theme-label">Justice</div>
@@ -1768,7 +677,7 @@
 
       <div class="generational-impact">
         <h4>Generational Impact: Seeds Planted</h4>
-        <div class="generation-row">
+        <div class="generation-row" data-reveal-children>
           <div class="generation-item">Ruth & Boaz</div>
           <span>→</span>
           <div class="generation-item">Obed</div>
@@ -1782,7 +691,7 @@
         </p>
       </div>
 
-      <div class="activity-card">
+      <div class="activity-card" data-reveal>
         <span class="activity-type">Legacy Exercise</span>
         <h5 class="activity-title">Your Faith Genealogy</h5>
         <div class="activity-description">
@@ -1793,7 +702,7 @@
         </div>
       </div>
 
-      <div class="discovery-journey">
+      <div class="discovery-journey" data-reveal-children>
         <h4>Personal Discovery: Your Redemptive Impact</h4>
         <div class="discovery-stage">
           <span class="stage-number">1</span>
@@ -1812,7 +721,7 @@
         </div>
       </div>
 
-      <div class="question-progression">
+      <div class="question-progression" data-reveal-children>
         <h4>Progressive Questions</h4>
         <div class="question-level">
           <span class="level-label">Observe</span>
@@ -1833,7 +742,7 @@
     </div>
 
     <!-- The Redemption Framework Card -->
-    <div class="redemption-framework animate-on-scroll" id="redemption">
+    <div class="redemption-framework" id="redemption">
       <h3>Theological Deep Dive: The Redemption Framework</h3>
       
       <div style="margin-bottom: 2rem;">
@@ -1851,7 +760,7 @@
         </ul>
       </div>
 
-      <div class="activity-card" style="margin-top: 2rem;">
+      <div class="activity-card" style="margin-top: 2rem;" data-reveal>
         <span class="activity-type">Personal Application</span>
         <h5 class="activity-title">Your Redemption Inventory</h5>
         <div class="activity-description">
@@ -1870,11 +779,11 @@
     </div>
 
     <!-- Covenant Loyalty Assessment -->
-    <div class="assessment-card animate-on-scroll" id="assessment">
+    <div class="assessment-card" id="assessment">
       <h3>Your Ḥesed (Covenant Loyalty) Assessment</h3>
       <p>Rate yourself honestly (1-5) to identify growth areas:</p>
       
-      <div class="assessment-item">
+      <div class="assessment-item" data-reveal>
         <span>I maintain loyalty even when it costs me something</span>
         <div class="rating-dots">
           <span class="rating-dot">1</span>
@@ -1885,7 +794,7 @@
         </div>
       </div>
       
-      <div class="assessment-item">
+      <div class="assessment-item" data-reveal>
         <span>I see divine appointments in "coincidental" encounters</span>
         <div class="rating-dots">
           <span class="rating-dot">1</span>
@@ -1896,7 +805,7 @@
         </div>
       </div>
       
-      <div class="assessment-item">
+      <div class="assessment-item" data-reveal>
         <span>I exceed requirements in caring for vulnerable people</span>
         <div class="rating-dots">
           <span class="rating-dot">1</span>
@@ -1907,7 +816,7 @@
         </div>
       </div>
       
-      <div class="assessment-item">
+      <div class="assessment-item" data-reveal>
         <span>I welcome outsiders with full inclusion, not mere tolerance</span>
         <div class="rating-dots">
           <span class="rating-dot">1</span>
@@ -1918,7 +827,7 @@
         </div>
       </div>
       
-      <div class="assessment-item">
+      <div class="assessment-item" data-reveal>
         <span>I'm willing to be the answer to my own prayers</span>
         <div class="rating-dots">
           <span class="rating-dot">1</span>
@@ -1930,7 +839,7 @@
       </div>
 
       <!-- Covenant Loyalty Practicum -->
-      <div style="margin-top: 3rem;">
+      <div class="practicum" style="margin-top: 3rem;" data-reveal-children>
         <h4>Four-Week Ḥesed Practicum</h4>
         <div class="practicum-week">
           <span class="week-number">Week 1</span>
@@ -1960,59 +869,19 @@
     </div>
 
     <!-- Character Deep Dives Section -->
-    <div class="theology-card animate-on-scroll" id="resources">
+    <div class="theology-card" id="resources">
       <h3>📖 Character Deep Dives</h3>
       
-      <div class="cta-grid">
-        <a href="/studies/characters/ruth/ruth.html" class="cta-button">
-          🌾 Ruth
-          <small>The Moabite Who Chose Covenant</small>
-        </a>
-        <a href="/studies/characters/ruth/naomi.html" class="cta-button">
-          💔 Naomi
-          <small>From Bitterness to Blessing</small>
-        </a>
-        <a href="/studies/characters/ruth/boaz.html" class="cta-button">
-          🦅 Boaz
-          <small>The Kinsman-Redeemer</small>
-        </a>
-        <a href="/studies/characters/ruth/orpah.html" class="cta-button">
-          ↩️ Orpah
-          <small>The Reasonable Choice</small>
-        </a>
+      <div class="page-nav-grid">
+        <a href="/studies/characters/ruth/ruth.html" class="page-nav-item"><h4>🌾 Ruth</h4><p class="nav-subtitle">The Moabite Who Chose Covenant</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/characters/ruth/naomi.html" class="page-nav-item"><h4>💔 Naomi</h4><p class="nav-subtitle">From Bitterness to Blessing</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/characters/ruth/boaz.html" class="page-nav-item"><h4>🦅 Boaz</h4><p class="nav-subtitle">The Kinsman-Redeemer</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/characters/ruth/orpah.html" class="page-nav-item"><h4>↩️ Orpah</h4><p class="nav-subtitle">The Reasonable Choice</p><span class="nav-link">Open →</span></a>
       </div>
     </div>
 
-    <!-- Continue Your Ruth Study Section -->
-    <div class="theology-card animate-on-scroll" id="further-study">
-      <h3>Continue Your Ruth Study</h3>
-      
-      <div class="cta-grid">
-        <a href="/studies/tanakh/ketuvim/ruth/ruth-overview.html" class="cta-button">
-          📖 Overview
-          <small>Themes & Structure</small>
-        </a>
-        <a href="/studies/tanakh/ketuvim/ruth/ruth-literary.html" class="cta-button">
-          📜 Literary Design
-          <small>Narrative Structure & Artistry</small>
-        </a>
-        <a href="/studies/tanakh/ketuvim/ruth/ruth-wordplay.html" class="cta-button">
-          ✍️ Hebrew Wordplay
-          <small>Language & Meaning</small>
-        </a>
-        <a href="/studies/tanakh/ketuvim/ruth/ruth-intertext.html" class="cta-button">
-          🔗 Biblical Connections
-          <small>Cross-References & Echoes</small>
-        </a>
-        <a href="/studies/tanakh/ketuvim/ruth/ruth-theology.html" class="cta-button">
-          🎯 Theological Themes
-          <small>Deep Doctrinal Insights</small>
-        </a>
-      </div>
-    </div>
-
-    <!-- Bibliography -->
-    <details class="bibliography-section enhanced animate-on-scroll" id="bibliography">
+    <!-- Bibliography (collapsed by default) -->
+    <details class="bibliography-section" id="bibliography">
       <summary>
         <div class="bibliography-header">
           <div class="bibliography-inner">
@@ -2021,12 +890,22 @@
               <h3 class="bibliography-title">Bibliography & Sources</h3>
               <p class="bibliography-subtitle">Academic resources informing this enhanced study kit</p>
             </div>
-            <div class="expand-indicator">▼</div>
+            <div class="expand-indicator" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
           </div>
         </div>
       </summary>
       
       <div class="bibliography-content">
+        <div class="bibliography-actions">
+          <button type="button" class="cite-button" data-cite-study data-copy-bibliography>
+            <span aria-hidden="true">⎘</span> Copy Citation &amp; Sources
+          </button>
+        </div>
+
         <div class="source-category">
           <h4>Primary Commentaries</h4>
           <div class="source-entry">
@@ -2064,7 +943,7 @@
         </div>
 
         <div class="source-category">
-          <h4>Theological Resources</h4>
+          <h4><img class="bp-icon" src="/assets/images/icons/BP_icon-blu.png" alt="" width="20" height="20">Theological Resources</h4>
           <div class="source-entry">
             <div class="source-citation">
               <strong>The Bible Project.</strong> "Redemption E4 Transcript: Ruth." Portland: BibleProject, 2024.
@@ -2114,225 +993,55 @@
       </div>
     </details>
 
-    <!-- Back to Top Button -->
-    <a href="#main-content" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</a>
+    <!-- Page cards: every page of the study, this one marked current -->
+    <nav class="page-navigation" aria-label="Continue the Ruth study">
+      <h3>Continue Your Ruth Study</h3>
+      <div class="page-nav-grid">
+        <a href="/studies/tanakh/ketuvim/ruth/ruth-overview.html" class="page-nav-item"><h4>Overview</h4><p class="nav-subtitle">Themes &amp; Structure</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/tanakh/ketuvim/ruth/ruth-literary.html" class="page-nav-item"><h4>Literary Design</h4><p class="nav-subtitle">Narrative Structure &amp; Artistry</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/tanakh/ketuvim/ruth/ruth-wordplay.html" class="page-nav-item"><h4>Hebrew Wordplay</h4><p class="nav-subtitle">Language &amp; Meaning</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/tanakh/ketuvim/ruth/ruth-intertext.html" class="page-nav-item"><h4>Biblical Connections</h4><p class="nav-subtitle">Cross-References &amp; Echoes</p><span class="nav-link">Open →</span></a>
+        <a href="/studies/tanakh/ketuvim/ruth/ruth-theology.html" class="page-nav-item"><h4>Theological Themes</h4><p class="nav-subtitle">Deep Doctrinal Insights</p><span class="nav-link">← Previous</span></a>
+        <div class="page-nav-item current" aria-current="page"><h4>Complete Study Kit</h4><p class="nav-subtitle">Four-Session Interactive Study</p><span class="nav-link">Current page</span></div>
+      </div>
+    </nav>
+
   </main>
 
-  <!-- Mobile Menu Overlay (for nav component) -->
+  <!-- Back to top -->
+  <a href="#main-content" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <!-- Mobile menu overlay -->
   <div class="mobile-menu-overlay"></div>
 
-  <!-- ======================================
-       JAVASCRIPT - v5.8 Implementation
-       ====================================== -->
-  
-  <!-- Navigation Component (v5.8 Enhanced) -->
-  <script type="module">
-    // Enhanced navigation component loading
-    async function initNavigation() {
-      try {
-        const { default: NavigationComponent } = await import('/assets/js/nav-component.js');
-        
-        // Initialize navigation
-        const navigation = new NavigationComponent({
-          currentPage: 'studies',
-          hubType: 'tanakh'
-        });
-        
-        console.log('Navigation component loaded successfully');
-      } catch (error) {
-        console.error('Navigation component failed:', error);
-        
-        // Fallback: Insert static navigation if component fails
-        const navElement = document.getElementById('main-nav');
-        if (navElement && !navElement.querySelector('.nav-container')) {
-          navElement.innerHTML = `
-            <div class="nav-container">
-              <a href="/" class="logo">
-                <div class="logo-icon">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
-                    <path d="M 25 15 L 10 15 L 10 85 L 25 85" stroke="#0a0a0a" stroke-width="4" fill="none" stroke-linecap="round"/>
-                    <path d="M 75 15 L 90 15 L 90 85 L 75 85" stroke="#0a0a0a" stroke-width="4" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="50" cy="50" rx="25" ry="15" stroke="#0a0a0a" stroke-width="3" fill="none"/>
-                    <circle cx="50" cy="50" r="8" fill="#00b4d8"/>
-                    <circle cx="50" cy="50" r="3" fill="#0a0a0a"/>
-                  </svg>
-                </div>
-                <span class="logo-text">Project Context</span>
-              </a>
-              <ul class="nav-links" id="navLinks">
-                <li><a href="/">Home</a></li>
-                <li class="dropdown">
-                  <a href="/studies/" class="dropdown-toggle active">Studies</a>
-                  <div class="dropdown-content">
-                    <a href="/studies/characters/characters_hub.html">Biblical Characters</a>
-                    <a href="/studies/women/women-bible-hub.html">Women in the Bible</a>
-                    <a href="/studies/tanakh/tanakh-hub.html" class="active">Tanakh Studies</a>
-                    <a href="/studies/thematic/thematic-hub.html">Thematic Studies</a>
-                  </div>
-                </li>
-                <li class="dropdown">
-                  <a href="/resources/" class="dropdown-toggle">Resources</a>
-                  <div class="dropdown-content">
-                    <a href="/resources/discussion-guides/">Discussion Guides</a>
-                    <a href="/resources/study-tools/">Study Tools</a>
-                    <a href="/resources/downloads/">Downloads</a>
-                  </div>
-                </li>
-                <li><a href="/about/">About</a></li>
-              </ul>
-              <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                <span></span><span></span><span></span>
-              </button>
-            </div>
-          `;
-          console.log('Using fallback navigation');
-        }
-      }
-    }
-    
-    // Initialize when ready
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initNavigation);
-    } else {
-      initNavigation();
-    }
+  <!-- Per-page section config: drives the mobile tab strip, the quick-nav dots and
+       active-section tracking. Every entry is priority 1 so the phone tab strip shows
+       all of them (the chassis otherwise trims the strip to seven). -->
+  <script id="page-section-config" type="application/json">
+  [
+    { "id": "introduction", "label": "Intro", "priority": 1 },
+    { "id": "session1", "label": "Session 1", "priority": 1 },
+    { "id": "session2", "label": "Session 2", "priority": 1 },
+    { "id": "session3", "label": "Session 3", "priority": 1 },
+    { "id": "session4", "label": "Session 4", "priority": 1 },
+    { "id": "redemption", "label": "Redemption", "priority": 1 },
+    { "id": "assessment", "label": "Assessment", "priority": 1 },
+    { "id": "resources", "label": "Characters", "priority": 1 },
+    { "id": "bibliography", "label": "Sources", "priority": 1 }
+  ]
   </script>
 
-  <!-- v5.8: Character Page with Dynamic Mobile Tabs -->
-  <script src="/assets/js/character-page-v5-8.js" defer></script>
-
-  <!-- Page-specific JavaScript -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      console.log('Ruth Study Kit v5.8 initialized');
-      
-      // Reading Progress Bar
-      window.addEventListener('scroll', () => {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        const progressBar = document.getElementById('reading-progress');
-        if (progressBar) {
-          progressBar.style.width = scrolled + '%';
-        }
-        
-        // Back to top button visibility
-        const backToTop = document.getElementById('back-to-top');
-        if (backToTop) {
-          if (winScroll > 300) {
-            backToTop.classList.add('visible');
-          } else {
-            backToTop.classList.remove('visible');
-          }
-        }
-        
-        // Update active nav dots
-        const sections = document.querySelectorAll('.session-card, .assessment-card, .theology-card, .redemption-framework, .hero-section');
-        const navItems = document.querySelectorAll('.quick-nav-item');
-        
-        sections.forEach((section, index) => {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            navItems.forEach(item => item.classList.remove('active'));
-            if (navItems[index]) {
-              navItems[index].classList.add('active');
-            }
-          }
-        });
-      });
-
-      // Quick navigation functionality
-      document.querySelectorAll('.quick-nav-item').forEach(item => {
-        item.addEventListener('click', (e) => {
-          const target = document.querySelector(e.currentTarget.dataset.target);
-          if (target) {
-            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - 100;
-            window.scrollTo({
-              top: targetPosition,
-              behavior: 'smooth'
-            });
-          }
-        });
-      });
-
-      // Back to top smooth scroll
-      const backToTopBtn = document.getElementById('back-to-top');
-      if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-      
-      // Journey tracker interaction
-      document.querySelectorAll('.journey-point').forEach(point => {
-        point.addEventListener('click', function() {
-          const sessionNum = this.dataset.session;
-          const targetSession = document.getElementById('session' + sessionNum);
-          if (targetSession) {
-            const targetPosition = targetSession.getBoundingClientRect().top + window.pageYOffset - 100;
-            window.scrollTo({
-              top: targetPosition,
-              behavior: 'smooth'
-            });
-          }
-        });
-      });
-      
-      // Rating dots functionality
-      document.querySelectorAll('.rating-dot').forEach(dot => {
-        dot.addEventListener('click', function() {
-          const parent = this.parentElement;
-          parent.querySelectorAll('.rating-dot').forEach(d => {
-            d.classList.remove('selected');
-          });
-          this.classList.add('selected');
-          
-          // Also select all previous dots
-          let currentDot = this;
-          while (currentDot.previousElementSibling) {
-            currentDot.previousElementSibling.classList.add('selected');
-            currentDot = currentDot.previousElementSibling;
-          }
-        });
-      });
-      
-      // Discovery stage expansion
-      document.querySelectorAll('.discovery-stage').forEach(stage => {
-        stage.addEventListener('click', function() {
-          this.style.backgroundColor = '#faf5ff';
-          setTimeout(() => {
-            this.style.backgroundColor = 'white';
-          }, 300);
-        });
-      });
-
-      // Intersection Observer for animations
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      };
-      
-      const animationObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            animationObserver.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-      
-      // Apply to all animated elements
-      document.querySelectorAll('.animate-on-scroll').forEach(element => {
-        animationObserver.observe(element);
-      });
-
-      // Debug: Show which sections are detected for mobile tabs
-      if (window.mobileTabs && window.mobileTabs.sections) {
-        console.log('Detected sections for mobile tabs:', 
-          window.mobileTabs.sections.map(s => `${s.label} (#${s.id})`).join(', '));
-      }
+  <script type="module">
+    import NavigationComponent from '/assets/js/nav-component.js';
+    new NavigationComponent({
+      currentPage: 'studies/tanakh/ketuvim/ruth/ruth-study-kit',
+      hubType: 'tanakh'
     });
   </script>
+
+  <script src="/assets/js/page-chassis-v5-10.js?v=5.10.0" defer></script>
+
+  <!-- Study kit: journey tracker and self-assessment dots -->
+  <script src="/assets/js/ruth-study-kit.js?v=1.0.0" defer></script>
 </body>
 </html>
