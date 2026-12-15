@@ -1,15 +1,16 @@
 /* ============================================================
    RUTH STUDY SUITE — series stylesheet
    Path: /assets/css/ruth-study.css
-   Version: 1.0.0
-   Last Updated: 2026-12-12
+   Version: 1.2.0
+   Last Updated: 2026-12-15
    For: the six Book of Ruth study pages on the 5.10 template
         family (global-v4.css + page-chassis-v5-10.js)
 
      <link rel="stylesheet" href="/assets/css/global-v4.css?v=4.0.0">
-     <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.0.0">
+     <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.2.0">
 
-   Load it after global-v4.css. It holds the visual layer the Ruth
+   Load it after global-v4.css, which this suite uses as it is
+   (4.0.0) and does not change. It holds the visual layer the Ruth
    pages carried in their own <style> blocks on the 5.8 template,
    moved onto global-v4 tokens. Shared chrome (navigation, hero,
    cards, bibliography, tabs, back-to-top) is global-v4's and is
@@ -82,6 +83,42 @@
   color: var(--text-muted);
   font-style: italic;
   margin-top: 1rem;
+}
+
+/* Tables take the page colour. global-v4 gives every table a grey
+   header and a grey row hover, and this suite leaves global-v4 as it
+   is, so the Ruth treatment lives here. The header runs in the two
+   hero colours (the same pair as the bibliography bar) with white
+   labels, and a hovered row fades to a tint of the page accent with
+   a bar down its leading edge. Nothing moves, so text never shifts
+   under the pointer. A phone has no hover, which is why the header
+   carries the colour at rest.
+   The intertext "Canonical Threads" table keeps its own, stronger
+   treatment (section 5); the wordplay direction table keeps its
+   red / green / amber row tints and only borrows the bar. */
+.ruth-study main thead {
+  background: linear-gradient(135deg, var(--hero-to) 0%, var(--hero-from) 100%);
+}
+.ruth-study main thead th {
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+/* A hairline between header cells. Screens set to 125% or 150% leave a
+   faint seam where two header cells meet over a gradient; a deliberate
+   divider looks the same at every scale. It is a shadow, not a border,
+   so the columns keep their alignment. */
+.ruth-study main table:not(.threads-table) thead th + th { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.18); }
+.ruth-study main tbody tr { transition: background-color 0.2s ease; }
+.ruth-study main tbody tr > :first-child { transition: box-shadow 0.2s ease; }
+.ruth-study main tbody tr:hover {
+  background-color: color-mix(in srgb, var(--page-accent) 7%, transparent);
+}
+.ruth-study main table:not(.threads-table) tbody tr:hover > :first-child {
+  box-shadow: inset 3px 0 0 var(--row-bar, var(--page-accent));
 }
 
 /* Panels and grids that sit directly in a card keep a steady gap from
@@ -306,22 +343,10 @@
   margin: 20px 0;
 }
 
-.ruth-overview .wordplay-table thead th {
-  background: linear-gradient(135deg, var(--bg-2) 0%, #e5e7eb 100%);
-  font-weight: 600;
-  color: #1a202c;
-  text-align: left;
-  padding: 12px;
-}
-
 .ruth-overview .wordplay-table td {
   border-top: 1px solid var(--border);
   padding: 12px;
   vertical-align: top;
-}
-
-.ruth-overview .wordplay-table tbody tr:hover {
-  background: var(--bg-2);
 }
 
 .ruth-overview .hebrew-term {
@@ -466,6 +491,9 @@
   .ruth-overview .map-visual { gap: 12px; }
   .ruth-overview .location { padding: 12px 14px; }
 }
+
+/* Header cells line up with this table's own 12px body cells (v1.0.1) */
+.ruth-overview .wordplay-table thead th { padding: 12px; }
 
 
 /* ============================================================
@@ -1224,6 +1252,15 @@
 /* The four type-scene tiles fill one row on a desktop */
 .ruth-literary .type-scene-tiles { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 
+/* Reading line under the Hebrew in the two stages of the shuv arc (v1.0.1) */
+.ruth-literary .vocab-reading {
+  margin: -0.25rem 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ruth-literary .vocab-stage.corrupt .vocab-reading { color: #7f1d1d; }
+.ruth-literary .vocab-stage.redeemed .vocab-reading { color: #14532d; }
+
 
 /* ============================================================
    4. HEBREW WORDPLAY — ruth-wordplay.html
@@ -1558,23 +1595,11 @@
   box-shadow: var(--shadow-sm);
 }
 
-.ruth-wordplay .irony-table thead tr {
-  background: linear-gradient(135deg, var(--bg-2) 0%, #e5e7eb 100%);
-}
-
 .ruth-wordplay .irony-table th {
   padding: 1rem;
   text-align: left;
   font-weight: 700;
   border: none;
-}
-
-.ruth-wordplay .irony-table th:first-child {
-  color: var(--page-accent);
-}
-
-.ruth-wordplay .irony-table th:last-child {
-  color: var(--page-secondary);
 }
 
 .ruth-wordplay .irony-table td {
@@ -1585,10 +1610,6 @@
 
 .ruth-wordplay .irony-table tbody tr:last-child td {
   border-bottom: none;
-}
-
-.ruth-wordplay .irony-table tbody tr:hover {
-  background: var(--page-accent-light);
 }
 
 .ruth-wordplay .irony-table .table-footer {
@@ -1814,6 +1835,11 @@
 
 /* The quick-reference chips are links: keep their text colour under the pointer */
 .ruth-wordplay .word-chip-link:hover { color: inherit; }
+
+/* Direction table: the hover bar follows each row's own colour (v1.0.1) */
+.ruth-wordplay .direction-table tbody tr.row-away     { --row-bar: #ef4444; }
+.ruth-wordplay .direction-table tbody tr.row-toward   { --row-bar: #22c55e; }
+.ruth-wordplay .direction-table tbody tr.row-physical { --row-bar: #f59e0b; }
 
 
 /* ============================================================
@@ -3463,6 +3489,13 @@
 @media print {
   .ruth-study .rainbow-stage-tracker,
   .ruth-study .page-navigation { display: none; }
+
+  /* Browsers leave backgrounds out of a printout, so the white header
+     text would vanish: print table headers dark on white instead */
+  .ruth-study main thead,
+  .ruth-intertext .threads-table thead { background: none; }
+  .ruth-study main thead th,
+  .ruth-intertext .threads-table thead th { color: #000; border-bottom: 2px solid #000; }
 
   .ruth-kit .session-card,
   .ruth-kit .activity-card,
