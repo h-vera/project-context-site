@@ -1,13 +1,13 @@
 /* ============================================================
    RUTH STUDY SUITE — series stylesheet
    Path: /assets/css/ruth-study.css
-   Version: 1.2.0
-   Last Updated: 2026-12-15
+   Version: 1.4.0
+   Last Updated: 2026-12-16
    For: the six Book of Ruth study pages on the 5.10 template
         family (global-v4.css + page-chassis-v5-10.js)
 
      <link rel="stylesheet" href="/assets/css/global-v4.css?v=4.0.0">
-     <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.2.0">
+     <link rel="stylesheet" href="/assets/css/ruth-study.css?v=1.4.0">
 
    Load it after global-v4.css, which this suite uses as it is
    (4.0.0) and does not change. It holds the visual layer the Ruth
@@ -119,6 +119,58 @@
 }
 .ruth-study main table:not(.threads-table) tbody tr:hover > :first-child {
   box-shadow: inset 3px 0 0 var(--row-bar, var(--page-accent));
+}
+
+/* Section content in global-v4 tiles (1.3.0). Sections that were bare
+   columns and lists now sit in v4 components, which bring the lift,
+   the tinted shadow and the scroll entrance with them: .goat-panel
+   for a pair of columns (its list items become soft tiles of their
+   own), .study-tile, .mini-card in .outcome-cards, .guided-principle,
+   .scene-quote and .typology-pairs. v4 does the work; what follows is
+   only what these pages need on top of it. */
+
+/* A list whose items open with their own emoji needs no dot as well */
+.ruth-study .goat-panel > ul.icon-list > li { padding-left: 0.85rem; }
+.ruth-study .goat-panel > ul.icon-list > li::before { content: none; }
+
+/* From the About page: the title of a tile eases toward the reader
+   when the tile is under the pointer. */
+@media (hover: hover) {
+  .ruth-study :is(.goat-panel, .study-tile) > :is(h4, h5) {
+    transition: transform 0.25s var(--ease);
+  }
+  .ruth-study :is(.goat-panel, .study-tile):hover > :is(h4, h5) {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruth-study :is(.goat-panel, .study-tile):hover > :is(h4, h5) { transform: none; }
+}
+
+/* A v4 mini-card that opens with a bold lead instead of an h4 (v4 does
+   this for .outcome-cards only): the lead takes its own line. */
+.ruth-study .mini-card > strong:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
+  line-height: var(--lh-snug);
+}
+
+/* v4 sets a large opening quotation mark behind a scene quote. The
+   verses here are typed with their own, so the ornament is left out. */
+.ruth-study .scripture-quote.scene-quote::before { content: none; }
+
+/* v4 floats a lightbulb in the top corner of a Key Insight box; a long
+   first line ran under it. */
+.ruth-study .key-insight { padding-right: 2.75rem; }
+
+/* BibleProject's mark on a single bibliography entry. v4 sizes it in a
+   category heading only; a mixed category carries it on the entry. */
+.ruth-study .source-citation .bp-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  vertical-align: -0.18em;
 }
 
 /* Panels and grids that sit directly in a card keep a steady gap from
@@ -357,21 +409,6 @@
   unicode-bidi: embed;
 }
 
-/* Providence Note */
-
-.ruth-overview .providence-note {
-  background: var(--bg-2);
-  padding: 25px;
-  border-radius: 12px;
-  margin: 20px 0;
-  border: 1px dashed var(--accent-purple);
-}
-
-.ruth-overview .providence-note h4 {
-  color: var(--accent-purple);
-  margin-bottom: 10px;
-}
-
 /* Transformation Ribbon */
 
 .ruth-overview .transformation-ribbon {
@@ -476,10 +513,6 @@
 .ruth-overview .cast-card:hover { color: inherit; }
 
 /* The providence list carries its own bullet characters */
-.ruth-overview .providence-note ul {
-  list-style: none;
-  margin-left: 0;
-}
 
 /* Four cast cards and six theme tiles each fill one row on a desktop
    (the 5.8 minimums left one card alone on a second row) */
@@ -494,6 +527,52 @@
 
 /* Header cells line up with this table's own 12px body cells (v1.0.1) */
 .ruth-overview .wordplay-table thead th { padding: 12px; }
+
+/* Design Note, now a v4 Guided Principle box (1.3.0). v4 sets its
+   paragraphs flush, for a box that holds one; this one holds a
+   paragraph, a list and a closing line. The list keeps the bullets
+   typed into its items. */
+.ruth-overview .guided-principle.design-note > * + * { margin-top: 0.75rem; }
+/* its heading opens with its own emoji, so v4's star is left out, and
+   the emoji is kept clear of the gradient that fills the heading */
+.ruth-overview .guided-principle.design-note h4::before { content: none; }
+.ruth-overview .guided-principle.design-note .note-emoji {
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+}
+.ruth-overview .guided-principle.design-note ul { list-style: none; margin: 0.75rem 0 0; }
+.ruth-overview .guided-principle.design-note li { color: var(--text-soft); }
+.ruth-overview .guided-principle.design-note p { max-width: none; }
+
+/* Key verses as a row of v4 study tiles (1.3.0). The quote fills its
+   tile and the reference sits on the tile's bottom edge, so three
+   verses of different length end level. The tint is the one the old
+   key-verse box had. */
+.ruth-overview .verse-tiles > .study-tile {
+  display: flex;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent-purple) 5%, var(--bg)),
+    color-mix(in srgb, var(--accent-rose) 5%, var(--bg)));
+}
+/* part of the tile's top bar shows at rest; the pointer draws the rest */
+.ruth-overview .verse-tiles > .study-tile::before { transform: scaleX(0.3); }
+@media (hover: hover) {
+  .ruth-overview .verse-tiles > .study-tile:hover::before { transform: scaleX(1); }
+}
+.ruth-overview .verse-tiles .scripture-quote {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+  font-size: var(--fs-md);
+}
+.ruth-overview .verse-tiles .scripture-quote .reference {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  color: var(--page-accent);
+  font-weight: 600;
+}
 
 
 /* ============================================================
@@ -1260,6 +1339,17 @@
 }
 .ruth-literary .vocab-stage.corrupt .vocab-reading { color: #7f1d1d; }
 .ruth-literary .vocab-stage.redeemed .vocab-reading { color: #14532d; }
+
+/* The Abrahamic echo as one v4 typology pair (1.3.0): Genesis 12:1 on
+   the left, Ruth 2:11 on the right. v4 sizes a pair for a line of text;
+   these two hold a Hebrew verse and its translation. */
+.ruth-literary .echo-pair .tp-side {
+  font-size: var(--fs-base);
+  padding: 1.1rem 1.25rem;
+  justify-content: flex-start;
+}
+.ruth-literary .echo-pair .tp-side p { max-width: none; }
+.ruth-literary .echo-head { margin-top: 1.25rem; }
 
 
 /* ============================================================
@@ -3480,6 +3570,94 @@
     align-items: start;
   }
   .ruth-kit .fullness-stage::after { display: none; }
+}
+
+
+/* ============================================================
+   7a. PANEL TITLES (1.4.0)
+   ------------------------------------------------------------
+   The title of a v4 goat panel. It is an h4 here (it sits under
+   the card's h3) where v4 styles an h3: same look, right level,
+   in the panel's own colour. It sits after the page sections, and
+   is weighted to match, so that an older page rule for "any h4 in
+   this box" does not repaint it.
+   ============================================================ */
+.ruth-study .goat-panel.goat-panel > h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  color: var(--panel-accent, var(--page-accent));
+  margin: 0 0 0.6rem;
+}
+/* on the dark chiasm card the title keeps the card's gold */
+.ruth-literary .chiasm-card .goat-panel.goat-panel > h4 { color: #fbbf24; }
+
+/* On a phone a panel often sits inside a card, and sometimes inside a
+   box inside a card. Each layer gives a little padding back so the
+   words keep a readable measure. */
+@media (max-width: 600px) {
+  .ruth-study .goat-panel { padding: 1rem 0.9rem 0.9rem; }
+  .ruth-study .goat-panel.goat-panel > h4 { font-size: var(--fs-lg); }
+  .ruth-intertext :is(.echo-pattern, .connection-card) { padding: 1.1rem 1rem; }
+  /* the corner ornament would sit on the box title at this width */
+  .ruth-intertext .echo-pattern::before,
+  .ruth-intertext .echo-pattern::after { content: none; }
+}
+
+/* Four v4 mini-cards sit two and two, not three and one */
+@media (min-width: 641px) {
+  .ruth-study .mini-card-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ============================================================
+   7b. RUTH'S OWN BOXES ANSWER THE POINTER (1.4.0)
+   ------------------------------------------------------------
+   Bare columns, grey panels and inline boxes across the suite now
+   sit in global-v4 components, which bring their own motion. The
+   boxes below are the suite's own designs (the Hebrew headword
+   display, the Torah → Ruth → outcome boxes, the memory verse and
+   so on) with no v4 counterpart. They keep their look and take the
+   response v4 gives its tiles: a 2px lift and a soft shadow in the
+   page colour. Containers that only hold other tiles stay still.
+   This section comes after the page sections so that it settles a
+   tie with a page rule of the same weight.
+   ============================================================ */
+.ruth-study :is(
+    .location, .wings-motif, .genealogy-strip,
+    .providence-marker, .comparison-highlight, .character-interpretation, .vocab-stage,
+    .title-pair, .name-reversal, .hebrew-display, .prophetic-setup, .paradox-box, .name-insight, .word-study,
+    .law-box, .scene-box, .outcome-box, .sidebar-note,
+    .qualification-card, .before-state, .after-state, .wing-item, .character-theological-insight,
+    .memory-verse, .character-insight, .providence-item, .wings-reminder, .generational-impact,
+    .fullness-stage, .question-level, .word-pattern-card, .assessment-card,
+    .significance),
+.ruth-theology .providence-pattern {
+  transition:
+    transform    0.25s var(--ease),
+    box-shadow   0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+@media (hover: hover) {
+  .ruth-study :is(
+      .location, .wings-motif, .genealogy-strip,
+      .providence-marker, .comparison-highlight, .character-interpretation, .vocab-stage,
+      .title-pair, .name-reversal, .hebrew-display, .prophetic-setup, .paradox-box, .name-insight, .word-study,
+      .law-box, .scene-box, .outcome-box, .sidebar-note,
+      .qualification-card, .before-state, .after-state, .wing-item, .character-theological-insight,
+      .memory-verse, .character-insight, .providence-item, .wings-reminder, .generational-impact,
+      .fullness-stage, .question-level, .word-pattern-card, .assessment-card,
+      .significance):hover,
+  .ruth-theology .providence-pattern:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 18px color-mix(in srgb, var(--page-accent) 14%, transparent),
+      0 2px 4px rgba(15, 23, 42, 0.03);
+  }
 }
 
 
