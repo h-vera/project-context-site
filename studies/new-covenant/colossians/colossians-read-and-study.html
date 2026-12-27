@@ -135,7 +135,41 @@ html[data-edition="study"] :is(.tab-item, .qdot)[data-target^="#read-"] { displa
   body.has-mobile-tabs .reader #listenbar { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* 5. Sources below the reader, the edition name on a switch of view, and two lists the reader gained. */
+/* 5. Hub badge in the reader's bar. The bar stays on screen, so the way back does too.
+      It follows the title in the markup and is drawn first (order: -1).
+      Wide screens name the hub; narrower ones say "Hub"; a phone under 400px keeps the arrow. */
+.reader #head .hub-link { order: -1; flex: none; position: relative; display: inline-flex; align-items: center; gap: 6px; margin-right: 3px; padding: 5px 12px 5px 10px; border: 1px solid #ffffff75; border-radius: 999px; background: rgba(36, 11, 68, 0.28); color: #fff; font: 600 12.5px/1.25 var(--sans); text-decoration: none; white-space: nowrap; }
+.reader #head .hub-link::after { content: ""; position: absolute; inset: -9px -7px; }   /* a larger area to tap */
+.reader #head .hub-link:hover { background: rgba(255, 255, 255, 0.16); }
+.reader #head .hub-short { display: none; }
+@media (max-width: 1200px) {
+  .reader #head .hub-long { display: none; }
+  .reader #head .hub-short { display: inline; }
+}
+@media (max-width: 460px) {
+  .reader #head .hub-link { margin-right: 0; padding: 4px 9px 4px 8px; gap: 5px; font-size: 12px; }
+  .reader #head .bar .brand svg { display: none; }   /* on a phone the badge takes the place of the scroll mark */
+}
+@media (max-width: 400px) {
+  .reader #head .hub-short { display: none; }
+  .reader #head .hub-link { padding: 4px 9px; }
+}
+
+/* 6. Back to top: the template's button, drawn by global-v4 and shown by the chassis
+      after 300px. On narrower screens the Greek audio bar spans the bottom of the
+      window, so the button waits while that bar is open. */
+@media (max-width: 900px) {
+  body.lltse-edition:has(#listenbar:not([hidden])) .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+/* Study runs to the edge of the window, and its notes carry small play buttons on the
+   right. Where the page margin is narrow the button is a little smaller (40px, not 48px)
+   and sits at the edge of the window. That keeps it off those buttons at about 1366px
+   and wider; below that it covers as little of them as it can. */
+@media (min-width: 769px) and (max-width: 1700px) {
+  body.lltse-edition .back-to-top { right: 4px; width: 40px; height: 40px; font-size: 1.2rem; }
+}
+
+/* 7. Sources below the reader, the edition name on a switch of view, and two lists the reader gained. */
 .edition-sources { max-width: 56rem; width: calc(100% - 2.5rem); margin: 0 auto; }
 .edition-sources .bibliography-section { margin: 2.5rem 0 0; }
 .reader .edition-toast { position: fixed; z-index: 11; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translate(-50%, 10px);
@@ -807,6 +841,9 @@ body.clean .reader #head .herald{display:none}
  <div class="brand">
     <svg viewBox="0 0 36 42" aria-hidden="true"><path d="M28 4H8Q4 4 4 8V34Q4 38 8 38H28 M24 12H15Q12 12 12 15V27Q12 30 15 30H24"/><path d="M19 21H32"/><circle cx="30" cy="4" r="1.6"/><circle cx="30" cy="38" r="1.6"/><circle cx="26" cy="12" r="1.6"/><circle cx="26" cy="30" r="1.6"/></svg>
     <h1>Colossians</h1><span class="edition" id="edition-code" title="Scroll Edition">LLT–SSE</span>
+    <!-- Hub badge. It points to the New Covenant hub until Colossians has a hub of its own;
+         then change this href, title and aria-label, and the two labels, to that page. -->
+    <a class="hub-link" href="/studies/new-covenant/new-covenant-hub.html" title="Back to the New Covenant hub" aria-label="Back to the New Covenant hub"><span aria-hidden="true">←</span><span class="hub-long">New Covenant</span><span class="hub-short">Hub</span></a>
    </div>
  <div class="modepair" role="group" aria-label="Choose a reading view">
   <button id="read-tab" type="button" aria-controls="reader-main" aria-pressed="true" title="Read the letter with optional diagrams">
@@ -1755,6 +1792,9 @@ body.clean .reader #head .herald{display:none}
   </details>
 </section>
 
+<!-- Back to top (template markup; the reader's script sends it to the very top of the page) -->
+<a href="#main-content" class="back-to-top" aria-label="Back to top">↑</a>
+
 <footer class="edition-foot">
   <p>&copy; 2026 <a href="/">Project Context</a> — Colossians · Read &amp; Study Edition</p>
   <p><a href="/studies/new-covenant/new-covenant-hub.html">← Back to New Covenant Studies</a></p>
@@ -2381,6 +2421,12 @@ routeHash();
     phase, and go no further: the site chassis gives every "#…" link a smooth
     scroll of its own, which would bypass the reader's routing and offsets. */
  document.addEventListener('click',ev=>{
+   /* Back to top: the very top of the page, where the site navigation and breadcrumbs are. */
+   if(ev.target.closest('a.back-to-top')){
+     ev.preventDefault();ev.stopPropagation();
+     window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+     return;
+   }
    const a=ev.target.closest('.reader a[href^="#"]');
    if(!a)return;
    ev.stopPropagation();
