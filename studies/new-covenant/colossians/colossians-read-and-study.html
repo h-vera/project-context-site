@@ -5605,6 +5605,101 @@ footer.edition-foot a:hover {text-decoration:underline;text-underline-offset:3px
  .edition-sources .source-category h4 {scroll-margin-top:0}
 }
 </style>
+<style id="larger-dialog">
+/* The study dialog uses the available desktop area. The letter stays in place. */
+.reader #sheet-size,.reader #sheet-size .restore-window{display:none}
+@media screen and (min-width:769px){
+ .reader #sheet[open]{
+  box-sizing:border-box;width:min(94vw,1440px);max-width:94vw;
+  max-height:93vh;max-height:93dvh;margin:auto;
+  overflow:auto;overscroll-behavior:contain;
+ }
+ .reader #sheet[open] .dialogtop{padding:12px clamp(16px,2vw,32px);gap:10px}
+ .reader #sheet[open] #sheet-size{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;margin-left:auto;
+  padding:7px 12px;min-height:34px;white-space:nowrap;cursor:pointer;
+  color:var(--action);background:var(--paper);font:600 13px/1.3 var(--sans);
+  border:1px solid var(--line-soft);border-radius:7px;
+ }
+ .reader #sheet-size svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none}
+ .reader #sheet[open] #sheet-size:is(:hover,:focus-visible){background:var(--page-accent-soft);border-color:var(--action)}
+ .reader #sheet[open] #sheet-size:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+ .reader #sheet[open] #dismiss{width:34px;height:34px}
+ .reader #sheet[open].is-full{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;
+ }
+ .reader #sheet.is-full #sheet-size .expand-window{display:none}
+ .reader #sheet.is-full #sheet-size .restore-window{display:inline}
+ .reader #sheet[open]>.panel{
+  box-sizing:border-box;width:100%;max-width:1620px;padding-inline:clamp(24px,3vw,52px);
+  margin-inline:auto;margin-top:0;border-top:0;
+ }
+ .reader #sheet[open]>:is(#opening,#key,#detail){max-width:1152px}
+ .reader #sheet[open]>:is(#opening,#key,#detail)>p{max-width:98ch}
+ .reader #sheet[open]>.panel>h2{margin-top:0}
+}
+@media screen and (min-width:769px) and (max-width:900px){
+ .reader #sheet[open] .toggler button{padding-inline:8px}
+ .reader #sheet[open] #sheet-size{padding-inline:8px}
+}
+@media screen and (min-width:1100px){
+ .reader #sheet #study-map:not([hidden]){column-count:2;column-gap:clamp(24px,3vw,52px)}
+ .reader #sheet #study-map>:not(.mov){column-span:all}
+ .reader #study-map .mov{break-inside:avoid;margin:10px 0 18px}
+ .reader #study-map .mov:nth-of-type(3){break-before:column}
+ .reader #study-map .mov h3{margin:12px 0 6px}
+ .reader #study-map .mov button{padding:7px 4px}
+ .reader #sheet :is(.tk-samples,.tk-cards,.paths,.fr-path){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ .reader #sheet .tk-sample:first-child{grid-column:auto}
+ .reader #sheet .fr-path{gap:12px}
+}
+@media screen and (min-width:1100px){
+ .reader #sheet #study-map .map-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+ .reader #sheet #study-map .map-shortcuts>.pace{display:contents}
+ .reader #sheet #study-map .map-shortcuts button{padding-inline:10px}
+ .reader #sheet #study-map .mov button{padding-block:6px}
+ .reader #sheet #study-map .mov{margin:6px 0 12px}
+ .reader #sheet #tanakh:not([hidden]){
+  display:grid;grid-template-columns:auto minmax(0,1fr);padding-top:17px;
+ }
+ .reader #sheet #tanakh>.eyebrow,.reader #sheet #tanakh>h2{grid-column:1}
+ .reader #sheet #tanakh>h2{margin-bottom:5px}
+ .reader #sheet #tanakh>.fr-tools{grid-area:1/2/3/3;justify-content:flex-end;align-self:center;margin:0 0 0 16px}
+ .reader #sheet #tanakh>:is(.tk-nav,#tk-browser,#tk-test){grid-column:1/-1;min-width:0}
+ .reader #tk-browser:not([hidden]):has(>#tk-map:not([hidden])){
+  display:grid;grid-template-columns:clamp(320px,28vw,400px) minmax(0,1fr);
+  grid-template-areas:"intro diagram" "help diagram" "filters diagram" "status diagram" ". diagram" "empty empty" "echoes echoes";
+  grid-template-rows:auto auto auto auto 1fr auto auto;column-gap:clamp(20px,2vw,34px);align-items:start;
+ }
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>.tk-start{grid-area:intro;margin:0}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>.tk-help{grid-area:help;margin:6px 0 10px}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>.tk-filters{grid-area:filters;padding:12px;gap:12px}
+ .reader #tk-browser:has(>#tk-map:not([hidden])) .tk-chips,
+ .reader #tk-browser:has(>#tk-map:not([hidden])) .tk-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reader #tk-browser:has(>#tk-map:not([hidden])) .tk-select label:first-child{grid-column:1/-1}
+ .reader #tk-browser:has(>#tk-map:not([hidden])) .tk-query{grid-template-columns:minmax(0,1fr)}
+ .reader #tk-browser:has(>#tk-map:not([hidden])) .tk-query input{font-size:13px;text-overflow:ellipsis}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>.tk-status{grid-area:status}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>#tk-map{grid-area:diagram}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>#tk-zero{grid-area:empty}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>#tk-results{grid-area:echoes}
+ .reader #tk-browser:not([hidden]):has(>#tk-map:not([hidden])):has(>.tk-help[open]){
+  grid-template-areas:"intro intro" "help help" "filters diagram" "status diagram" ". diagram" "empty empty" "echoes echoes";
+ }
+}
+@media screen and (min-width:1100px) and (max-height:795px){
+ .reader #sheet #study-map{padding-block:15px}
+ .reader #sheet #tanakh:not([hidden]){padding-top:12px}
+ .reader #sheet #tanakh .tk-nav{margin-bottom:8px}
+ .reader #tk-browser:has(>#tk-map:not([hidden]))>.tk-filters{gap:8px;padding:9px}
+}
+@media screen and (min-width:1100px){
+ .reader #tk-entry .tk-sample .tk-linehead{min-height:30px}
+}
+</style>
 </head>
 <body class="lltse-edition colossians-read-study" data-theme="purple" data-reveal="off" dir="ltr">
 
@@ -6371,6 +6466,12 @@ footer.edition-foot a:hover {text-decoration:underline;text-underline-offset:3px
    </div>
    <button id="back" class="back" hidden>← Back</button>
    <span class="vh" id="sheetname">Study views</span>
+   <button type="button" id="sheet-size" title="Fill the browser window" aria-controls="sheet">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+     <path class="expand-window" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+     <path class="restore-window" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+    </svg><span id="sheet-size-label">Full screen</span>
+   </button>
    <button class="x" id="dismiss" aria-label="Close and return to the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button>
  </div>
  <div id="insidebar" class="sound-deck" hidden><div class="sinfo" role="status"><div class="slang"></div><div class="sword" lang="grc"></div><div class="smeaning"></div></div><button class="sslow" data-player="rate" title="Replay at a different speed">Slow</button><button class="sclose" data-player="stop">Stop</button></div><div class="panel" id="opening" hidden>
@@ -6404,8 +6505,8 @@ footer.edition-foot a:hover {text-decoration:underline;text-underline-offset:3px
  <p class="fine">For the grammar see <a href="https://cranfordville.com/Cranfordville/ColGkTxtParsed.pdf" target="_blank" rel="noopener noreferrer">Lorin Cranford’s parsed text</a>. For the ancient vowel see <a href="https://ntgreeketal.com/wp-content/uploads/2020/04/buth_koine-pronunciation-2012.pdf" target="_blank" rel="noopener noreferrer">Randall Buth’s reconstruction</a>, discussion of οι and υ. Text credits are in the Key. <button type="button" class="inklink" data-sources>Open the bibliography and sources</button></p>
 </div>
 <div class="panel" id="study-map" hidden>
-   <h2>Follow the letter</h2><div class="pace"><button type="button" class="fr-launch" data-frame="0">How the three patterns fit</button><button type="button" data-prayer="0" class="pm-jump">Prayer → Practice</button><button type="button" data-walk="0" class="">Walk through the whole letter</button><button type="button" data-walk="1" class="">Opening prayer · four participles</button></div>
-   <div class="pace"><button type="button" data-tview="map">Tanakh connections across the letter</button></div>
+   <h2>Follow the letter</h2><div class="map-shortcuts"><div class="pace"><button type="button" class="fr-launch" data-frame="0">How the three patterns fit</button><button type="button" data-prayer="0" class="pm-jump">Prayer → Practice</button><button type="button" data-walk="0" class="">Walk through the whole letter</button><button type="button" data-walk="1" class="">Opening prayer · four participles</button></div>
+   <div class="pace"><button type="button" data-tview="map">Tanakh connections across the letter</button></div></div>
    <p>Listen first for what Paul prays the readers will do. Then notice when he asks them to do it. Choose a line to enter the letter there.</p>
    <section class="mov"><h3>The exalted Messiah</h3><button data-goto="1.0"><strong>Paul, an apostle</strong><span>The blessing returns at the close.</span></button><button data-goto="2.0"><strong>We thank God</strong><span>The messenger carries news both ways.</span></button><button data-goto="3.0"><strong>For this reason</strong><span>The good news grows. So do the hearers.</span></button><button data-goto="4.0"><strong>He is the image</strong><span>Hear “firstborn” twice. Reverse the realms.</span></button><button data-goto="5.0"><strong>And you, once estranged</strong><span>The reach of reconciliation becomes personal.</span></button></section><section class="mov"><h3>The suffering apostle</h3><button data-goto="6.0"><strong>Now I rejoice</strong><span>The teachers’ words return in reverse.</span></button><button data-goto="7.0"><strong>For I want you to know</strong><span>Listen for struggle, hidden treasure and joy.</span></button></section><section class="mov"><h3>Pressure to turn aside</h3><button data-goto="8.0"><strong>So then, as you received</strong><span>One command leads to four supporting lines.</span></button><button data-goto="9.0"><strong>In him you were also circumcised</strong><span>Three verbs join the readers to the Messiah.</span></button><button data-goto="10.0"><strong>Therefore let no one judge you</strong><span>Who has the right to judge?</span></button></section><section class="mov"><h3>Resurrection life</h3><button data-goto="11.0"><strong>If, then, you were raised</strong><span>Life is hidden now and revealed with him.</span></button><button data-goto="12.0"><strong>So put to death</strong><span>The old humanity gives way to the new.</span></button><button data-goto="13.0"><strong>So, as God’s chosen ones</strong><span>Peace rules and the word dwells.</span></button><button data-goto="14.0"><strong>Wives, submit to your husbands</strong><span>Each relationship turns back on itself.</span></button><button data-goto="15.0"><strong>Devote yourselves to prayer</strong><span>The prisoner asks for an open door.</span></button><button data-goto="16.0"><strong>Tychicus will tell you</strong><span>Two messengers, one family.</span></button><button data-goto="17.0"><strong>Luke, the beloved physician</strong><span>The letter passes from house to house.</span></button></section>
  </div>
@@ -6868,7 +6969,7 @@ footer.edition-foot a:hover {text-decoration:underline;text-underline-offset:3px
  <div class="tk-links"><a href="https://www.research.ed.ac.uk/files/22018224/JSNT_Foster_Edited_1_1_1.pdf#page=9" target="_blank" rel="noopener noreferrer">Paul Foster · Echoes without Resonance? §3.3 ↗</a><a href="https://revistas.javeriana.edu.co/index.php/teoxaveriana/article/download/32657/25080#page=15" target="_blank" rel="noopener noreferrer">Gonzaga &amp; Belem · Comparative tables and discussion (Portuguese) ↗</a><a href="https://tabletalkmagazine.com/posts/old-testament-allusions-in-colossians/" target="_blank" rel="noopener noreferrer">G. K. Beale · Three proposed allusions ↗</a><a href="https://github.com/Faithlife/SBLGNT/blob/master/data/sblgnt/text/Col.txt" target="_blank" rel="noopener noreferrer">SBL Greek New Testament · Colossians ↗</a></div></details>
  <div class="tk-filters"><div class="tk-chips" role="group" aria-label="Divisions"><button type="button" data-tdiv="all" aria-pressed="true">All divisions</button><button type="button" data-tdiv="0" aria-pressed="false">Torah</button><button type="button" data-tdiv="1" aria-pressed="false">Nevi’im</button><button type="button" data-tdiv="2" aria-pressed="false">Ketuvim</button></div><div class="tk-chips" role="group" aria-label="Ratings"><button type="button" data-tgrade="all" aria-pressed="true">All ratings</button><button type="button" data-tgrade="0" aria-pressed="false">High</button><button type="button" data-tgrade="1" aria-pressed="false">Moderate</button><button type="button" data-tgrade="2" aria-pressed="false">Tentative</button></div>
  <div class="tk-select"><label>Movement<select id="tk-move"><option value="">Whole letter</option><option value="0">A · Greeting</option><option value="1">B · Prayer</option><option value="2">C · Creation poem</option><option value="3">D · Ministry</option><option value="4">E · Warnings</option><option value="5">E′ · Raised life</option><option value="6">D′ · New humanity</option><option value="7">C′ · Households</option><option value="8">B′ · Outsiders</option><option value="9">A′ · Greetings</option></select></label><label>Book<select id="tk-book"><option value="">All books</option><option value="0">Genesis</option><option value="1">Exodus</option><option value="2">Leviticus</option><option value="3">Deuteronomy</option><option value="4">2 Samuel</option><option value="5">Isaiah</option><option value="6">Ezekiel</option><option value="7">Hosea</option><option value="8">Zechariah</option><option value="9">Psalms</option><option value="10">Proverbs</option><option value="11">Daniel</option></select></label><label>Echo type<select id="tk-kind"><option value="">All types</option><option value="Verbal">Verbal</option><option value="Thematic">Thematic</option><option value="Narrative">Narrative</option><option value="Structural">Structural</option></select></label></div>
- <div class="tk-query"><input type="search" autocomplete="off" id="tk-text" aria-label="Find a Tanakh echo" placeholder="Search words, references, Greek, Hebrew or G numbers"><button type="button" id="tk-reset">Reset filters</button></div></div>
+ <div class="tk-query"><input type="search" autocomplete="off" id="tk-text" aria-label="Find a Tanakh echo" placeholder="Search words, references or G numbers" title="Search words, references, Greek, Hebrew or G numbers"><button type="button" id="tk-reset">Reset filters</button></div></div>
  <div class="tk-status"><strong aria-live="polite" id="tk-count"></strong><label><input id="tk-pin" type="checkbox"> Mark matches in Study</label></div>
  <div id="tk-map"><div class="tk-mapcaption"><b>Colossians</b><span>Connections Map</span><b>Tanakh</b></div><div class="tk-field"><div class="tk-left"><button type="button" class="tk-node" data-movement="0" aria-pressed="false"><b>A</b> <span class="tk-name">Greeting</span><small></small></button><button type="button" class="tk-node" data-movement="1" aria-pressed="false"><b>B</b> <span class="tk-name">Prayer</span><small></small></button><button type="button" class="tk-node" data-movement="2" aria-pressed="false"><b>C</b> <span class="tk-name">Creation poem</span><small></small></button><button type="button" class="tk-node" data-movement="3" aria-pressed="false"><b>D</b> <span class="tk-name">Ministry</span><small></small></button><button type="button" class="tk-node" data-movement="4" aria-pressed="false"><b>E</b> <span class="tk-name">Warnings</span><small></small></button><button type="button" class="tk-node" data-movement="5" aria-pressed="false"><b>E′</b> <span class="tk-name">Raised life</span><small></small></button><button type="button" class="tk-node" data-movement="6" aria-pressed="false"><b>D′</b> <span class="tk-name">New humanity</span><small></small></button><button type="button" class="tk-node" data-movement="7" aria-pressed="false"><b>C′</b> <span class="tk-name">Households</span><small></small></button><button type="button" class="tk-node" data-movement="8" aria-pressed="false"><b>B′</b> <span class="tk-name">Outsiders</span><small></small></button><button type="button" class="tk-node" data-movement="9" aria-pressed="false"><b>A′</b> <span class="tk-name">Greetings</span><small></small></button></div><div class="tk-plot"><svg viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g data-tkey="fruit" class="tk-wire tk-div0 tk-Moderate"><title>Who is bearing fruit? · Genesis 1:28</title><path class="tk-fat" d="M0,57.0 C134,57.0 186,5.0 320,5.0"/><path class="tk-thin" d="M0,57.0 C134,57.0 186,5.0 320,5.0"/><circle cx="3" cy="57.0" r="2.8"/><circle cx="317" cy="5.0" r="2.8"/></g><g data-tkey="craft" class="tk-wire tk-div0 tk-Moderate"><title>Wisdom for every kind of work · Exodus 31:3 · also 35:31–32</title><path class="tk-fat" d="M0,63.0 C134,63.0 186,48.0 320,48.0"/><path class="tk-thin" d="M0,63.0 C134,63.0 186,48.0 320,48.0"/><circle cx="3" cy="63.0" r="2.8"/><circle cx="317" cy="48.0" r="2.8"/></g><g data-tkey="shoot" class="tk-wire tk-div1 tk-Moderate"><title>A ruler’s wisdom prayed for everyone · Isaiah 11:1–2, 9</title><path class="tk-fat" d="M0,69.0 C134,69.0 186,208.0 320,208.0"/><path class="tk-thin" d="M0,69.0 C134,69.0 186,208.0 320,208.0"/><circle cx="3" cy="69.0" r="2.8"/><circle cx="317" cy="208.0" r="2.8"/></g><g data-tkey="share" class="tk-wire tk-div0 tk-Moderate"><title>A share in the inheritance · Deuteronomy 10:9</title><path class="tk-fat" d="M0,75.0 C134,75.0 186,128.0 320,128.0"/><path class="tk-thin" d="M0,75.0 C134,75.0 186,128.0 320,128.0"/><circle cx="3" cy="75.0" r="2.8"/><circle cx="317" cy="128.0" r="2.8"/></g><g data-tkey="rescue" class="tk-wire tk-div0 tk-High"><title>One rescue, several gifts · Exodus 6:6–8</title><path class="tk-fat" d="M0,81.0 C134,81.0 186,56.0 320,56.0"/><path class="tk-thin" d="M0,81.0 C134,81.0 186,56.0 320,56.0"/><circle cx="3" cy="81.0" r="2.8"/><circle cx="317" cy="56.0" r="2.8"/></g><g data-tkey="kingdom" class="tk-wire tk-div1 tk-Moderate"><title>A kingdom and a son · 2 Samuel 7:12–16</title><path class="tk-fat" d="M0,87.0 C134,87.0 186,180.0 320,180.0"/><path class="tk-thin" d="M0,87.0 C134,87.0 186,180.0 320,180.0"/><circle cx="3" cy="87.0" r="2.8"/><circle cx="317" cy="180.0" r="2.8"/></g><g data-tkey="sonimage" class="tk-wire tk-div0 tk-Moderate"><title>The image of the invisible God · Genesis 1:26–27</title><path class="tk-fat" d="M0,105.0 C134,105.0 186,11.0 320,11.0"/><path class="tk-thin" d="M0,105.0 C134,105.0 186,11.0 320,11.0"/><circle cx="3" cy="105.0" r="2.8"/><circle cx="317" cy="11.0" r="2.8"/></g><g data-tkey="rank" class="tk-wire tk-div2 tk-Moderate"><title>Firstborn and highest · Psalm 89:27</title><path class="tk-fat" d="M0,111.0 C134,111.0 186,368.0 320,368.0"/><path class="tk-thin" d="M0,111.0 C134,111.0 186,368.0 320,368.0"/><circle cx="3" cy="111.0" r="2.8"/><circle cx="317" cy="368.0" r="2.8"/></g><g data-tkey="cosmic" class="tk-wire tk-div0 tk-Moderate"><title>The whole created world · Genesis 1:1</title><path class="tk-fat" d="M0,117.0 C134,117.0 186,17.0 320,17.0"/><path class="tk-thin" d="M0,117.0 C134,117.0 186,17.0 320,17.0"/><circle cx="3" cy="117.0" r="2.8"/><circle cx="317" cy="17.0" r="2.8"/></g><g data-tkey="turn" class="tk-wire tk-div0 tk-Tentative"><title>Does Genesis reverse the pair too? · Genesis 2:4</title><path class="tk-fat" d="M0,123.0 C134,123.0 186,23.0 320,23.0"/><path class="tk-thin" d="M0,123.0 C134,123.0 186,23.0 320,23.0"/><circle cx="3" cy="123.0" r="2.8"/><circle cx="317" cy="23.0" r="2.8"/></g><g data-tkey="wisdom" class="tk-wire tk-div2 tk-Moderate"><title>Before the world took shape · Proverbs 8:22–31</title><path class="tk-fat" d="M0,129.0 C134,129.0 186,416.0 320,416.0"/><path class="tk-thin" d="M0,129.0 C134,129.0 186,416.0 320,416.0"/><circle cx="3" cy="129.0" r="2.8"/><circle cx="317" cy="416.0" r="2.8"/></g><g data-tkey="dwell" class="tk-wire tk-div2 tk-Moderate"><title>Where God is pleased to dwell · Psalm 68:16</title><path class="tk-fat" d="M0,135.0 C134,135.0 186,376.0 320,376.0"/><path class="tk-thin" d="M0,135.0 C134,135.0 186,376.0 320,376.0"/><circle cx="3" cy="135.0" r="2.8"/><circle cx="317" cy="376.0" r="2.8"/></g><g data-tkey="revealed" class="tk-wire tk-div2 tk-Tentative"><title>A mystery made known · Daniel 2:19, 27–30</title><path class="tk-fat" d="M0,160.0 C134,160.0 186,456.0 320,456.0"/><path class="tk-thin" d="M0,160.0 C134,160.0 186,456.0 320,456.0"/><circle cx="3" cy="160.0" r="2.8"/><circle cx="317" cy="456.0" r="2.8"/></g><g data-tkey="treasure" class="tk-wire tk-div2 tk-Moderate"><title>Wisdom worth searching for · Proverbs 2:3–6</title><path class="tk-fat" d="M0,168.0 C134,168.0 186,424.0 320,424.0"/><path class="tk-thin" d="M0,168.0 C134,168.0 186,424.0 320,424.0"/><circle cx="3" cy="168.0" r="2.8"/><circle cx="317" cy="424.0" r="2.8"/></g><g data-tkey="hidden" class="tk-wire tk-div1 tk-Tentative"><title>The unexpected place of hidden wealth · Isaiah 45:1–3</title><path class="tk-fat" d="M0,176.0 C134,176.0 186,216.0 320,216.0"/><path class="tk-thin" d="M0,176.0 C134,176.0 186,216.0 320,216.0"/><circle cx="3" cy="176.0" r="2.8"/><circle cx="317" cy="216.0" r="2.8"/></g><g data-tkey="heart" class="tk-wire tk-div0 tk-Moderate"><title>Who performs the circumcision? · Deuteronomy 30:6 · compare 10:16</title><path class="tk-fat" d="M0,201.0 C134,201.0 186,136.0 320,136.0"/><path class="tk-thin" d="M0,201.0 C134,201.0 186,136.0 320,136.0"/><circle cx="3" cy="201.0" r="2.8"/><circle cx="317" cy="136.0" r="2.8"/></g><g data-tkey="flesh" class="tk-wire tk-div0 tk-Moderate"><title>Two nouns trade places · Genesis 17:10–14</title><path class="tk-fat" d="M0,207.0 C134,207.0 186,29.0 320,29.0"/><path class="tk-thin" d="M0,207.0 C134,207.0 186,29.0 320,29.0"/><circle cx="3" cy="207.0" r="2.8"/><circle cx="317" cy="29.0" r="2.8"/></g><g data-tkey="wipe" class="tk-wire tk-div1 tk-Tentative"><title>What gets wiped away? · Isaiah 43:25</title><path class="tk-fat" d="M0,213.0 C134,213.0 186,224.0 320,224.0"/><path class="tk-thin" d="M0,213.0 C134,213.0 186,224.0 320,224.0"/><circle cx="3" cy="213.0" r="2.8"/><circle cx="317" cy="224.0" r="2.8"/></g><g data-tkey="festival" class="tk-wire tk-div1 tk-High"><title>A year, a month, a week · Ezekiel 45:17</title><path class="tk-fat" d="M0,219.0 C134,219.0 186,260.0 320,260.0"/><path class="tk-thin" d="M0,219.0 C134,219.0 186,260.0 320,260.0"/><circle cx="3" cy="219.0" r="2.8"/><circle cx="317" cy="260.0" r="2.8"/></g><g data-tkey="feasts" class="tk-wire tk-div1 tk-High"><title>The same calendar in another voice · Hosea 2:11</title><path class="tk-fat" d="M0,225.0 C134,225.0 186,300.0 320,300.0"/><path class="tk-thin" d="M0,225.0 C134,225.0 186,300.0 320,300.0"/><circle cx="3" cy="225.0" r="2.8"/><circle cx="317" cy="300.0" r="2.8"/></g><g data-tkey="rules" class="tk-wire tk-div1 tk-High"><title>When teaching becomes a human rule · Isaiah 29:13</title><path class="tk-fat" d="M0,231.0 C134,231.0 186,232.0 320,232.0"/><path class="tk-thin" d="M0,231.0 C134,231.0 186,232.0 320,232.0"/><circle cx="3" cy="231.0" r="2.8"/><circle cx="317" cy="232.0" r="2.8"/></g><g data-tkey="throne" class="tk-wire tk-div2 tk-High"><title>Where the Messiah is seated · Psalm 110:1</title><path class="tk-fat" d="M0,264.0 C134,264.0 186,384.0 320,384.0"/><path class="tk-thin" d="M0,264.0 C134,264.0 186,384.0 320,384.0"/><circle cx="3" cy="264.0" r="2.8"/><circle cx="317" cy="384.0" r="2.8"/></g><g data-tkey="truth" class="tk-wire tk-div0 tk-Tentative"><title>Truth between neighbors · Leviticus 19:11</title><path class="tk-fat" d="M0,297.0 C134,297.0 186,96.0 320,96.0"/><path class="tk-thin" d="M0,297.0 C134,297.0 186,96.0 320,96.0"/><circle cx="3" cy="297.0" r="2.8"/><circle cx="317" cy="96.0" r="2.8"/></g><g data-tkey="garment" class="tk-wire tk-div1 tk-Tentative"><title>A change of clothing · Zechariah 3:3–5</title><path class="tk-fat" d="M0,303.0 C134,303.0 186,340.0 320,340.0"/><path class="tk-thin" d="M0,303.0 C134,303.0 186,340.0 320,340.0"/><circle cx="3" cy="303.0" r="2.8"/><circle cx="317" cy="340.0" r="2.8"/></g><g data-tkey="renew" class="tk-wire tk-div0 tk-High"><title>Humanity in its Creator’s image · Genesis 1:26–27</title><path class="tk-fat" d="M0,309.0 C134,309.0 186,35.0 320,35.0"/><path class="tk-thin" d="M0,309.0 C134,309.0 186,35.0 320,35.0"/><circle cx="3" cy="309.0" r="2.8"/><circle cx="317" cy="35.0" r="2.8"/></g><g data-tkey="holy" class="tk-wire tk-div0 tk-Moderate"><title>Three names for the community · Deuteronomy 7:6–8</title><path class="tk-fat" d="M0,315.0 C134,315.0 186,144.0 320,144.0"/><path class="tk-thin" d="M0,315.0 C134,315.0 186,144.0 320,144.0"/><circle cx="3" cy="315.0" r="2.8"/><circle cx="317" cy="144.0" r="2.8"/></g><g data-tkey="compassion" class="tk-wire tk-div0 tk-Tentative"><title>Patience in the character of God · Exodus 34:6–7</title><path class="tk-fat" d="M0,321.0 C134,321.0 186,64.0 320,64.0"/><path class="tk-thin" d="M0,321.0 C134,321.0 186,64.0 320,64.0"/><circle cx="3" cy="321.0" r="2.8"/><circle cx="317" cy="64.0" r="2.8"/></g><g data-tkey="music" class="tk-wire tk-div2 tk-Moderate"><title>Three words from the Greek Psalter · Psalm 76 · heading</title><path class="tk-fat" d="M0,327.0 C134,327.0 186,392.0 320,392.0"/><path class="tk-thin" d="M0,327.0 C134,327.0 186,392.0 320,392.0"/><circle cx="3" cy="327.0" r="2.8"/><circle cx="317" cy="392.0" r="2.8"/></g><g data-tkey="parents" class="tk-wire tk-div0 tk-Tentative"><title>Honor and obedience · Exodus 20:12 · also Deuteronomy 5:16</title><path class="tk-fat" d="M0,352.0 C134,352.0 186,72.0 320,72.0"/><path class="tk-thin" d="M0,352.0 C134,352.0 186,72.0 320,72.0"/><circle cx="3" cy="352.0" r="2.8"/><circle cx="317" cy="72.0" r="2.8"/></g><g data-tkey="justice" class="tk-wire tk-div0 tk-Moderate"><title>Even masters answer to a Master · Deuteronomy 10:17–18</title><path class="tk-fat" d="M0,360.0 C134,360.0 186,152.0 320,152.0"/><path class="tk-thin" d="M0,360.0 C134,360.0 186,152.0 320,152.0"/><circle cx="3" cy="360.0" r="2.8"/><circle cx="317" cy="152.0" r="2.8"/></g><g data-tkey="masters" class="tk-wire tk-div0 tk-Tentative"><title>A limit on those in power · Leviticus 25:39–46, 53</title><path class="tk-fat" d="M0,368.0 C134,368.0 186,104.0 320,104.0"/><path class="tk-thin" d="M0,368.0 C134,368.0 186,104.0 320,104.0"/><circle cx="3" cy="368.0" r="2.8"/><circle cx="317" cy="104.0" r="2.8"/></g><g data-tkey="time" class="tk-wire tk-div2 tk-Tentative"><title>Buying time or using it well? · Daniel 2:8</title><path class="tk-fat" d="M0,408.0 C134,408.0 186,464.0 320,464.0"/><path class="tk-thin" d="M0,408.0 C134,408.0 186,464.0 320,464.0"/><circle cx="3" cy="408.0" r="2.8"/><circle cx="317" cy="464.0" r="2.8"/></g></svg></div><div class="tk-right"><button type="button" class="tk-node tk-div0" data-sourcebook="0" aria-pressed="false"><span class="tk-name">Genesis</span><small></small></button><button type="button" class="tk-node tk-div0" data-sourcebook="1" aria-pressed="false"><span class="tk-name">Exodus</span><small></small></button><button type="button" class="tk-node tk-div0" data-sourcebook="2" aria-pressed="false"><span class="tk-name">Leviticus</span><small></small></button><button type="button" class="tk-node tk-div0" data-sourcebook="3" aria-pressed="false"><span class="tk-name">Deuteronomy</span><small></small></button><button type="button" class="tk-node tk-div1" data-sourcebook="4" aria-pressed="false"><span class="tk-name">2 Samuel</span><small></small></button><button type="button" class="tk-node tk-div1" data-sourcebook="5" aria-pressed="false"><span class="tk-name">Isaiah</span><small></small></button><button type="button" class="tk-node tk-div1" data-sourcebook="6" aria-pressed="false"><span class="tk-name">Ezekiel</span><small></small></button><button type="button" class="tk-node tk-div1" data-sourcebook="7" aria-pressed="false"><span class="tk-name">Hosea</span><small></small></button><button type="button" class="tk-node tk-div1" data-sourcebook="8" aria-pressed="false"><span class="tk-name">Zechariah</span><small></small></button><button type="button" class="tk-node tk-div2" data-sourcebook="9" aria-pressed="false"><span class="tk-name">Psalms</span><small></small></button><button type="button" class="tk-node tk-div2" data-sourcebook="10" aria-pressed="false"><span class="tk-name">Proverbs</span><small></small></button><button type="button" class="tk-node tk-div2" data-sourcebook="11" aria-pressed="false"><span class="tk-name">Daniel</span><small></small></button></div></div><p id="tk-caption">Choose a movement or book to narrow the list. Select a curve or a comparison below. The numbers count matching entries.</p></div>
  <div id="tk-zero" hidden><p id="tk-why"></p><button type="button" data-tview="test">See the whole-letter test</button></div>
@@ -7423,6 +7524,51 @@ document.addEventListener('click',e=>{
 });
 $('#back').addEventListener('click',back);
 $('#dismiss').addEventListener('click',()=>sheet.close());
+// Resize the active study in place, retaining its controls, history and audio.
+{
+ const resizeButton=$('#sheet-size'),sizeLabel=$('#sheet-size-label'),bar=$('.dialogtop');
+ const desktop=window.matchMedia?window.matchMedia('(min-width:769px)'):null;
+ let full=false;
+ const barHeight=()=>bar.offsetHeight+$('#insidebar').offsetHeight;
+ function syncTop(){
+  if(sheet.open)sheet.style.setProperty('--tools',bar.offsetHeight+'px');
+ }
+ function setSize(next){
+  if(full===next)return;
+  const y=sheet.scrollTop;
+  let anchor=null,offset=0;
+  const readingTop=()=>sheet.getBoundingClientRect().top+sheet.clientTop+barHeight();
+  if(sheet.open&&y>0){
+   const top=readingTop();
+   const parts=sheet.querySelectorAll('.panel:not([hidden]) :is(h2,h3,h4,p,li,summary,button,.fr-cell,.pm-card,.tk-word,.keyrow,.wl-unit)');
+   for(const el of parts){
+    const rect=el.getBoundingClientRect();
+    if(rect.width&&rect.bottom>top+2&&rect.top<top+240){
+     anchor=el;offset=rect.top-top;break;
+    }
+   }
+  }
+  full=next;
+  sheet.classList.toggle('is-full',full);
+  sizeLabel.textContent=full?'Restore':'Full screen';
+  resizeButton.title=full?'Restore the smaller window (Esc)':'Fill the browser window';
+  syncTop();
+  if(sheet.open){
+   sheet.scrollTop=anchor?sheet.scrollTop+anchor.getBoundingClientRect().top-readingTop()-offset:y;
+  }
+ }
+ resizeButton.addEventListener('click',()=>setSize(!full));
+ sheet.addEventListener('cancel',event=>{
+  if(full){event.preventDefault();setSize(false)}
+ });
+ if(desktop){
+  const resetOnPhone=e=>{if(!e.matches)setSize(false)};
+  if(desktop.addEventListener)desktop.addEventListener('change',resetOnPhone);
+  else if(desktop.addListener)desktop.addListener(resetOnPhone);
+ }
+ if('ResizeObserver' in window)new ResizeObserver(syncTop).observe(bar);
+}
+
 sheet.addEventListener('click',e=>{
  if(e.target!==sheet)return;
  const r=sheet.getBoundingClientRect();
